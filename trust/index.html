@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Center | SaaS Spend Track</title>
+<meta name="description" content="Review SaaS Spend Track’s V1 security controls, service providers, and evidence for vendor assessment.">
+<link rel="canonical" href="https://saasspendtrack.com/trust/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/trust/trust.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar"><div class="frame bar-inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SaaS Spend Track</a>
+  <a class="top-link" href="/privacy">Privacy policy</a>
+</div></header>
+<main id="main">
+  <div class="frame hero" id="overview">
+    <div>
+      <h1>Trust Center</h1>
+      <p>Review how SaaS Spend Track protects workspace access and handles subscription, contract, and invoice data.</p>
+      <a class="button" href="#documents">Request security documents</a>
+    </div>
+    <aside aria-labelledby="review-title">
+      <h2 id="review-title">Evaluating a trial?</h2>
+      <p>Start with sample data. If your team requires a specific hosting region, retention period, or processor agreement, confirm it with us before uploading confidential records.</p>
+    </aside>
+  </div>
+  <nav class="section-nav" aria-label="Trust Center sections"><div class="frame">
+    <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#subprocessors">Subprocessors</a><a href="#documents">Documents</a><a href="#updates">Updates</a>
+  </div></nav>
+  <div class="frame sections">
+    <section id="architecture" aria-labelledby="architecture-title">
+      <div class="section-title">
+        <h2 id="architecture-title">V1 platform architecture</h2>
+        <p>How a browser session reaches the workspace API, where records are stored, and which services participate.</p>
+      </div>
+      <figure class="architecture-figure">
+        <p class="architecture-scroll-hint" id="architecture-scroll-hint">Scroll horizontally to explore the diagram.</p>
+        <div class="architecture-scroll" role="region" aria-label="Scrollable platform diagram" aria-describedby="architecture-scroll-hint" tabindex="0">
+          <img src="/trust/v1-architecture.svg" width="1120" height="630" alt="V1 platform and data flows. A text description follows the diagram.">
+        </div>
+        <figcaption>
+          <p>The public website links into the workspace app. Cloudflare Pages serves the app, and Pages Functions enforce session, membership, and role checks before reading or writing workspace records in D1. Revision checks protect newer saves.</p>
+          <p>ZeptoMail delivers one-time sign-in links. Contract text extraction can run in the browser. The release recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
+          <a href="/trust/v1-architecture.svg">Open full-size diagram</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="controls" aria-labelledby="controls-title">
+      <div class="section-title"><h2 id="controls-title">Security controls</h2><p>Controls and evidence for the trial-only V1 release.</p></div>
+      <div class="cards">
+        <article><h3>Identity and access</h3><p>Users sign in with a single-use email link. Workspace membership and roles scope access to shared records. Platform administration has a separate access check.</p><details><summary>Verification evidence</summary><p>Production signup and private founder access passed. Isolated preview checks covered rejection of a consumed link and invalidation of an old session after sign-out.</p></details></article>
+        <article><h3>Workspace isolation</h3><p>Backend authorization scopes reads and writes to the signed-in workspace. Revision checks protect newer records from stale saves.</p><details><summary>Verification evidence</summary><p>In the isolated preview, two synthetic accounts saw separate records. Writing from one workspace preserved the other workspace’s record and revision.</p></details></article>
+        <article><h3>Backup and recovery</h3><p>The V1 release included an encrypted export and a restore rehearsal in an isolated database.</p><details><summary>Verification evidence</summary><p>The rehearsal checked record preservation, database integrity, and foreign keys. The rollback build advanced the workspace revision on a successful save.</p></details></article>
+        <article><h3>Contract processing</h3><p>The contract text extractor can run in your browser. Server-side extraction is subject to workspace consent when enabled.</p><details><summary>Verification evidence</summary><p>A signed-in synthetic workflow extracted contract terms locally and displayed the resulting notice deadline after reload.</p></details></article>
+      </div>
+    </section>
+    <section id="subprocessors" aria-labelledby="providers-title">
+      <div class="section-title"><h2 id="providers-title">Subprocessors and service providers</h2><p>Providers relevant to app hosting, authentication, and optional processing. Request the current processor list and applicable terms for your deployment.</p></div>
+      <dl class="rows">
+        <div><dt>Cloudflare</dt><dd>Application hosting, API runtime, and D1 workspace storage.</dd></div>
+        <div><dt>ZeptoMail</dt><dd>Transactional email delivery for authentication links.</dd></div>
+        <div><dt>Anthropic</dt><dd>Relevant to AI workflows where server processing is enabled and consented.</dd></div>
+      </dl>
+    </section>
+    <section id="documents" aria-labelledby="documents-title">
+      <div class="section-title"><h2 id="documents-title">Security documents</h2><p>Request the documents your team needs for vendor review.</p></div>
+      <div class="rows documents">
+        <article><div><h3>V1 platform architecture</h3><p>Hosting boundaries, identity flow, workspace data, and recovery.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20V1%20platform%20architecture">Request architecture<span class="sr-only"> PDF</span></a></article>
+        <article><div><h3>Vendor security evaluation guide</h3><p>Evidence to request and a worksheet for approving a controlled pilot.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20vendor%20security%20evaluation%20guide">Request evaluation guide</a></article>
+        <article><div><h3>V1 acceptance test summary</h3><p>Tested workflows, expected results, and scope limits.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20V1%20acceptance%20test%20summary">Request test summary</a></article>
+        <article><div><h3>Defensive security assessment</h3><p>Internal review findings and the scope of available evidence.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20V1%20defensive%20security%20assessment">Request assessment</a></article>
+      </div>
+    </section>
+    <section id="updates" aria-labelledby="updates-title">
+      <div class="section-title"><h2 id="updates-title">Updates</h2></div>
+      <div class="rows update"><time datetime="2026-11-29">29 Nov 2026</time><div><h3>Trial-only V1 went live</h3><p>Email signup and a fresh workspace were verified in production. Release UAT covered subscription search and clearing filters, workspace JSON and invoice CSV exports, and the expired-trial screen.</p></div></div>
+    </section>
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact us</h2>
+      <div class="contact-links">
+        <a href="mailto:hello@saasspendtrack.com?subject=Security%20review">Send a security questionnaire</a>
+        <a href="mailto:hello@saasspendtrack.com?subject=Security%20report">Report a security concern</a>
+        <a href="mailto:hello@saasspendtrack.com?subject=Workspace%20data%20request">Request retention or erasure</a>
+      </div>
+      <p>For a data request, include the workspace name and write from the owner email. Keep credentials and customer records out of the initial message.</p>
+    </section>
+  </div>
+</main>
+<footer><div class="frame bar-inner"><a href="/">SaaS Spend Track</a><a href="/privacy">Privacy policy</a></div></footer>
+</body>
+</html>

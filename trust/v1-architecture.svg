@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-labelledby="title description">
+  <title id="title">SaaS Spend Track V1 platform architecture</title>
+  <desc id="description">The marketing site links to the Cloudflare Pages workspace. The browser sends session-authenticated requests to Pages Functions, which check membership and role before accessing Cloudflare D1. ZeptoMail delivers one-time email links. An encrypted D1 export supported an isolated restore rehearsal.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#526b75"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #122c38; }
+      .heading { font-weight: 750; font-size: 26px; }
+      .group { font-size: 13px; font-weight: 750; letter-spacing: 1.3px; }
+      .label { font-size: 19px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #35525e; }
+      .line-label { font-size: 13px; font-weight: 650; fill: #35525e; }
+      .link { fill: none; stroke: #526b75; stroke-width: 1.8; marker-end: url(#arrow); }
+      .exchange { marker-start: url(#arrow); }
+      .operation { stroke-dasharray: 5 4; }
+      .tile { fill: #fff; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="630" fill="#f7fafb"/>
+  <text x="26" y="43" class="heading">SaaS Spend Track V1</text>
+  <text x="26" y="68" class="detail">Production platform and recovery boundary</text>
+  <path d="M758 49h28" class="link"/>
+  <text x="798" y="54" class="line-label">App flow</text>
+  <path d="M886 49h28" class="link operation"/>
+  <text x="926" y="54" class="line-label">Recovery rehearsal</text>
+
+  <rect x="26" y="105" width="231" height="124" rx="12" fill="#ecf1fb" stroke="#b8c9e4"/>
+  <text x="45" y="131" class="group">PUBLIC WEBSITE</text>
+  <text x="45" y="166" class="label">Marketing site</text>
+  <text x="45" y="193" class="detail">saasspendtrack.com</text>
+
+  <rect x="318" y="94" width="487" height="510" rx="15" fill="#e8f6f3" stroke="#96c6be"/>
+  <text x="344" y="122" class="group">CLOUDFLARE APPLICATION BOUNDARY</text>
+  <rect x="362" y="140" width="400" height="133" rx="10" class="tile" stroke="#b7d5cf"/>
+  <text x="380" y="165" class="label">Workspace browser app</text>
+  <text x="380" y="188" class="detail">Cloudflare Pages · app.saasspendtrack.com</text>
+  <text x="380" y="210" class="detail">Subscriptions, contracts, invoices and renewals</text>
+  <text x="380" y="232" class="detail">Local drafts and contract text extraction</text>
+  <text x="380" y="254" class="detail">Workspace JSON and invoice CSV exports</text>
+
+  <rect x="362" y="333" width="400" height="106" rx="10" class="tile" stroke="#b7d5cf"/>
+  <text x="380" y="359" class="label">Pages Functions</text>
+  <text x="380" y="384" class="detail">Email link exchange and session validation</text>
+  <text x="380" y="408" class="detail">Workspace membership, roles and API authorization</text>
+
+  <rect x="362" y="495" width="400" height="85" rx="10" class="tile" stroke="#b7d5cf"/>
+  <text x="380" y="522" class="label">Cloudflare D1</text>
+  <text x="380" y="548" class="detail">Workspace records and revision-checked saves</text>
+
+  <rect x="871" y="318" width="223" height="127" rx="12" fill="#fff2e5" stroke="#e1ba96"/>
+  <text x="891" y="344" class="group">TRANSACTIONAL EMAIL</text>
+  <text x="891" y="381" class="label">ZeptoMail</text>
+  <text x="891" y="409" class="detail">Delivers one-time sign-in links</text>
+
+  <rect x="871" y="481" width="223" height="107" rx="12" fill="#f1eef9" stroke="#c8bcdf"/>
+  <text x="891" y="506" class="group">RELEASE RECOVERY</text>
+  <text x="891" y="539" class="label">Encrypted export</text>
+  <text x="891" y="562" class="detail">Restore tested in isolation</text>
+
+  <path d="M257 179h103" class="link"/>
+  <text x="274" y="166" class="line-label">Trial entry</text>
+  <path d="M560 276v53" class="link exchange"/>
+  <text x="578" y="308" class="line-label">Session and workspace API</text>
+  <path d="M560 443v48" class="link exchange"/>
+  <text x="578" y="473" class="line-label">Scoped reads and writes</text>
+  <path d="M762 383h105" class="link"/>
+  <text x="777" y="370" class="line-label">Send link</text>
+  <path d="M762 540h105" class="link operation"/>
+</svg>
