@@ -1447,3 +1447,9 @@ body.inner-page { background:#fcfefc; }
 #cookie-banner a { color: #196747; }
 #cookie-banner button[data-choice="declined"] { color: #153d2d; background: #edf5ef; }
 .visitor-privacy-settings { appearance: none; background: transparent; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+.product-demo .snapshot-controls { padding: 8px 12px; background: #f7fbf8; border-bottom: 1px solid #e0e9e1; margin: 0; }
+.snapshot-controls[hidden], .snapshot-panel[hidden] { display: none; }
+.snapshot-panel { margin: 0; }
+.snapshot-panel img, .workflow-snapshot img { display: block; width: 100%; height: auto; }
+.workflow-art.workflow-snapshot { padding: 0; min-height: 0; overflow: hidden; background: #f6f8fa; }

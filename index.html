@@ -138,128 +138,18 @@
     <section id="dashboard-preview" class="product-demo" aria-labelledby="demo-heading" tabindex="-1">
       <div class="lp-browser">
         <div class="lp-chrome">
-          <h2 id="demo-heading">Renewal workspace</h2>
-          <span class="demo-sample"><i aria-hidden="true"></i> Interactive demo · sample data</span>
+          <h2 id="demo-heading">Inside the workspace</h2>
+          <span class="demo-sample"><i aria-hidden="true"></i> App screenshots with sample data</span>
         </div>
-        <div class="demo-layout">
-          <div class="preview-options hero-options" role="group" aria-label="Choose a dashboard view" hidden></div>
-        <div class="lp-stage" id="live-preview-stage">
-
-          <!-- Scene 1: Dashboard KPIs -->
-          <div class="lp-scene" data-view="Spend overview" hidden>
-            <div class="lp-scene-label">Spend overview</div>
-            <div class="lp-kpis">
-              <div class="lp-kpi">
-                <div class="lp-kpi-label">Annual run-rate</div>
-                <div class="lp-kpi-value" data-count-to="1006075" data-prefix="$">$0</div>
-                <div class="lp-kpi-sub">28 active vendors</div>
-              </div>
-              <div class="lp-kpi">
-                <div class="lp-kpi-label">Renewals &lt; 30 days</div>
-                <div class="lp-kpi-value" data-count-to="14" data-prefix="">0</div>
-                <div class="lp-kpi-sub">$296K at stake</div>
-              </div>
-              <div class="lp-kpi">
-                <div class="lp-kpi-label">Unused seats</div>
-                <div class="lp-kpi-value" data-count-to="14189" data-prefix="$">$0</div>
-                <div class="lp-kpi-sub">per month wasted</div>
-              </div>
-              <div class="lp-kpi">
-                <div class="lp-kpi-label">Portfolio risk</div>
-                <div class="lp-kpi-value" data-count-to="68" data-suffix="/100">0</div>
-                <div class="lp-kpi-sub">3 critical contracts</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Scene 2: Ask Track -->
-          <div class="lp-scene" data-view="Ask Track" hidden>
-            <div class="lp-scene-label">Ask Track</div>
-            <div class="lp-ask">
-              <div class="lp-ask-bar">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span class="lp-ask-text" data-type="How many Figma licences do I need next quarter?"></span>
-                <span class="lp-ask-kbd">↵</span>
-              </div>
-              <div class="lp-answer">
-                <div class="lp-answer-headline">Figma: estimate <b>42</b> licences for next quarter <span class="dim">(you have 36)</span></div>
-                <div class="lp-answer-rows">
-                  <div><span>Current seats</span><b>36</b></div>
-                  <div><span>Active users</span><b>22</b> <span class="dim">61% utilisation</span></div>
-                  <div><span>Assumed growth</span><b>+8%</b> per quarter</div>
-                  <div><span>Projected demand</span><b>42 seats</b></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lp-scene lp-active" data-view="Renewals">
-            <div class="lp-scene-label">Upcoming decisions</div>
-            <div class="demo-renewals" role="region" aria-label="Sample renewal deadlines" tabindex="0">
-              <table>
-                <thead><tr><th scope="col">Vendor</th><th scope="col">Notice due</th><th scope="col">Renewal</th><th scope="col">Annual cost</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Salesforce</th><td><span class="demo-status urgent">Feb 12</span></td><td>Apr 13</td><td>$54,000</td></tr>
-                  <tr><th scope="row">Gong</th><td><span class="demo-status upcoming">Feb 19</span></td><td>Mar 21</td><td>$28,800</td></tr>
-                  <tr><th scope="row">HubSpot</th><td>Mar 08</td><td>Apr 07</td><td>$18,000</td></tr>
-                  <tr><th scope="row">Zoom</th><td>Mar 15</td><td>Apr 14</td><td>$7,200</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="demo-deadline-note">Salesforce requires 60 days’ notice in this example.</p>
-          </div>
-
-          <!-- Scene 4: Licence Forecast chart -->
-          <div class="lp-scene" data-view="Seat forecast" hidden>
-            <div class="lp-scene-label">Licence forecast · portfolio seat demand</div>
-            <svg class="lp-chart" viewBox="0 0 640 220" preserveAspectRatio="xMidYMid meet">
-              <line x1="40" y1="180" x2="620" y2="180" stroke="rgba(255,255,255,0.2)"/>
-              <line x1="40" y1="120" x2="620" y2="120" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,4"/>
-              <line x1="40" y1="60" x2="620" y2="60" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,4"/>
-              <path data-chart-path d="M 40 150 L 180 130 L 320 100 L 460 70 L 600 45"
-                    fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
-              <g font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">
-                <text x="40" y="200">Today</text>
-                <text x="180" y="200">Q+1</text>
-                <text x="320" y="200">Q+2</text>
-                <text x="460" y="200">Q+3</text>
-                <text x="600" y="200">Q+4</text>
-              </g>
-              <g font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">
-                <text x="40" y="142">1,420</text>
-                <text x="180" y="122">1,540</text>
-                <text x="320" y="92">1,680</text>
-                <text x="460" y="62">1,820</text>
-                <text x="600" y="37">1,980</text>
-              </g>
-              <text x="320" y="20" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="11">Seats · +39% over 12 months</text>
-            </svg>
-            <div class="lp-note">Capacity plan: 8% headcount growth · 85% target utilisation · medium confidence</div>
-          </div>
-
-          <!-- Scene 5: Risk analytics -->
-          <div class="lp-scene" data-view="Contract risk" hidden>
-            <div class="lp-scene-label">Contract risk</div>
-            <div class="lp-risk-grid">
-              <div class="lp-risk-row"><span>Financial</span><div class="lp-risk-bar"><div style="width:62%;background:#f59e0b"></div></div><b>62</b></div>
-              <div class="lp-risk-row"><span>Legal</span><div class="lp-risk-bar"><div style="width:78%;background:#ef4444"></div></div><b>78</b></div>
-              <div class="lp-risk-row"><span>Operational</span><div class="lp-risk-bar"><div style="width:45%;background:#22c55e"></div></div><b>45</b></div>
-              <div class="lp-risk-row"><span>Functional</span><div class="lp-risk-bar"><div style="width:30%;background:#22c55e"></div></div><b>30</b></div>
-              <div class="lp-risk-row"><span>Usage</span><div class="lp-risk-bar"><div style="width:85%;background:#ef4444"></div></div><b>85</b></div>
-              <div class="lp-risk-row"><span>Data &amp; security</span><div class="lp-risk-bar"><div style="width:52%;background:#f59e0b"></div></div><b>52</b></div>
-              <div class="lp-risk-row"><span>Compliance</span><div class="lp-risk-bar"><div style="width:68%;background:#f59e0b"></div></div><b>68</b></div>
-              <div class="lp-risk-row"><span>Concentration</span><div class="lp-risk-bar"><div style="width:72%;background:#f59e0b"></div></div><b>72</b></div>
-            </div>
-            <div class="lp-note">Weighted total: <b>61/100</b> · 3 critical contracts flagged</div>
-          </div>
-
+        <div class="snapshot-controls hero-options" role="group" aria-label="Choose a workspace screenshot" hidden>
+          <button type="button" aria-pressed="true" aria-controls="snapshot-renewals">Renewal Center</button>
+          <button type="button" aria-pressed="false" aria-controls="snapshot-dashboard">Spend dashboard</button>
+          <button type="button" aria-pressed="false" aria-controls="snapshot-subscriptions">Subscriptions</button>
         </div>
-
-        </div>
-        <div class="lp-footer">
-          <span>Try a view above to see what you can track.</span>
-          <a href="#features" class="lp-open">Take the product tour</a>
-        </div>
+          <figure class="snapshot-panel" id="snapshot-renewals"><img src="/images/app-renewals.webp" width="1700" height="887" alt="Sample Renewal Command Center showing upcoming decisions, notice dates, costs and owners." fetchpriority="high" decoding="async"></figure>
+          <figure class="snapshot-panel" id="snapshot-dashboard" hidden><img src="/images/app-dashboard.webp" width="1700" height="887" alt="Sample dashboard with spend totals, invoice amounts and notice windows." loading="lazy" decoding="async"></figure>
+          <figure class="snapshot-panel" id="snapshot-subscriptions" hidden><img src="/images/app-subscriptions.webp" width="1700" height="887" alt="Sample subscription register with vendors, departments, costs and renewal dates." loading="lazy" decoding="async"></figure>
+        <div class="lp-footer"><a href="#features" class="lp-open">Take the product tour</a></div>
       </div>
     </section>
     </div>
@@ -287,32 +177,19 @@
             <h3>Bring your vendor list with you.</h3>
             <p>Import a spreadsheet or add contracts as you go. Give each vendor an owner and a renewal date.</p>
             <a href="https://saasspendtrack.com/data-import-export/">See import and export options</a>
-            <div class="workflow-art import-art" aria-hidden="true">
-              <span class="workflow-file">vendors.csv</span>
-              <div><span>Vendor</span><span>Owner</span><span>Renewal</span></div>
-              <div><span>Figma</span><span>Design</span><span>May 20</span></div>
-              <div><span>Zoom</span><span>IT</span><span>Jun 12</span></div>
-            </div>
+            <div class="workflow-art workflow-snapshot"><img src="/images/app-subscriptions.webp" width="1700" height="887" alt="Sample subscription register with vendors, departments, costs and renewal dates." loading="lazy" decoding="async"></div>
           </article>
           <article class="tour-step" id="tour-spend">
             <h3>See who owns each software cost.</h3>
             <p>Review recurring spend by vendor and department. Bring the same numbers into your next budget conversation.</p>
             <a href="https://saasspendtrack.com/saas-spend-reporting/">Explore spend reporting</a>
-            <div class="workflow-art spend-art" aria-hidden="true">
-              <span>Annual software spend</span><strong>$126,400</strong>
-              <div class="workflow-bars"><i></i><i></i><i></i></div>
-              <div class="workflow-legend"><span>Sales</span><span>IT</span><span>Design</span></div>
-            </div>
+            <div class="workflow-art workflow-snapshot"><img src="/images/app-dashboard.webp" width="1700" height="887" alt="Sample dashboard with spend totals, invoice amounts and notice windows." loading="lazy" decoding="async"></div>
           </article>
           <article class="tour-step" id="tour-renewals">
             <h3>Decide before the notice window closes.</h3>
             <p>See the renewal date, notice deadline, and annual cost together. Give each owner time to renew, renegotiate, or cancel.</p>
             <a href="https://saasspendtrack.com/saas-renewal-tracking/">Explore renewal tracking</a>
-            <div class="workflow-art notice-art" aria-hidden="true">
-              <span>Cancellation notice</span>
-              <strong>May <b>01</b></strong>
-              <span class="demo-status upcoming">Decision due</span>
-            </div>
+            <div class="workflow-art workflow-snapshot"><img src="/images/app-renewals.webp" width="1700" height="887" alt="Sample Renewal Command Center showing upcoming decisions, notice dates, costs and owners." loading="lazy" decoding="async"></div>
           </article>
         </div>
       </div>
@@ -488,77 +365,18 @@
       });
     });
 
-    // Animated dashboard preview - rotating scenes
-    (function livePreview(){
-      const host = document.getElementById('live-preview-stage');
-      if (!host) return;
-      const scenes = host.querySelectorAll('.lp-scene');
-      const controls = document.querySelector('.preview-options');
-      const previewButtons = [...scenes].map((scene, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = scene.dataset.view;
-        button.addEventListener('click', () => showScene(index));
-        if (scene.dataset.view === 'Renewals') controls.prepend(button);
-        else controls.append(button);
-        return button;
+    const snapshotControls = document.querySelector('.snapshot-controls');
+    const snapshotButtons = [...snapshotControls.querySelectorAll('button')];
+    snapshotControls.hidden = false;
+    for (const button of snapshotButtons) {
+      button.addEventListener('click', () => {
+        for (const option of snapshotButtons) {
+          const selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+        }
       });
-      function showScene(i) {
-        scenes.forEach((scene, index) => {
-          scene.classList.toggle('lp-active', index === i);
-          scene.hidden = index !== i;
-          previewButtons[index].setAttribute('aria-pressed', String(index === i));
-        });
-        const s = scenes[i];
-        if (!s) return;
-        // KPI counters
-        s.querySelectorAll('[data-count-to]').forEach(el => {
-          const to = parseFloat(el.dataset.countTo);
-          const prefix = el.dataset.prefix || '';
-          const suffix = el.dataset.suffix || '';
-          const start = performance.now();
-          const dur = 900;
-          function tick(t){
-            const p = reducedMotion.matches ? 1 : Math.min(1, (t - start)/dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            const v = to * eased;
-            el.textContent = prefix + (to >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1).replace(/\.0$/,'')) + suffix;
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
-        // Typing effect in Ask Track scene
-        const typer = s.querySelector('[data-type]');
-        if (typer && reducedMotion.matches) {
-          typer.textContent = typer.dataset.type;
-          s.querySelector('.lp-answer')?.classList.add('lp-answer-in');
-        } else if (typer) {
-          const txt = typer.dataset.type;
-          typer.textContent = '';
-          let k = 0;
-          const typeTick = () => {
-            if (k <= txt.length) { typer.textContent = txt.slice(0, k++); setTimeout(typeTick, 40); }
-            else { const ans = s.querySelector('.lp-answer'); if (ans) ans.classList.add('lp-answer-in'); }
-          };
-          const ans2 = s.querySelector('.lp-answer'); if (ans2) ans2.classList.remove('lp-answer-in');
-          setTimeout(typeTick, 300);
-        }
-        // Chart draw
-        const chartPath = s.querySelector('[data-chart-path]');
-        if (chartPath && !reducedMotion.matches) {
-          const len = chartPath.getTotalLength ? chartPath.getTotalLength() : 500;
-          chartPath.style.strokeDasharray = len;
-          chartPath.style.strokeDashoffset = len;
-          chartPath.style.transition = 'none';
-          // Force a reflow
-          chartPath.getBoundingClientRect();
-          chartPath.style.transition = 'stroke-dashoffset 1.2s ease-out';
-          chartPath.style.strokeDashoffset = 0;
-        }
-      }
-      showScene([...scenes].findIndex(scene => scene.dataset.view === 'Renewals'));
-      controls.hidden = false;
-    })();
+    }
   </script>
 <script src="site-ui.js" defer></script>
 <script src="founding-offer.js" defer></script>
