@@ -1,0 +1,25 @@
+{
+  "verifiedAppCommit": "01589753413583fbf562b4a20b912fb283be3aa4",
+  "verifiedOn": "2026-11-30",
+  "releases": [
+    {
+      "title": "Review contract evidence before acting on a renewal",
+      "items": [
+        "Read scanned contract pages with OCR and review the extracted text.",
+        "Review auto-renewal evidence, conflicting notice periods and source pricing for multi-year or mixed-currency contracts before confirming terms.",
+        "Keep manually entered subscription and spend details visible. Missing contract evidence is flagged in the workspace and Owner Inbox.",
+        "Hover, focus or tap an explained score to see what contributed to it."
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "title": "Google and Microsoft sign-in for eligible workspaces",
+      "status": "In development"
+    },
+    {
+      "title": "Vendor and SKU-level licence usage from supported first-party reports and APIs",
+      "status": "Exploring"
+    }
+  ]
+}
