@@ -1440,3 +1440,10 @@ body.inner-page { background:#fcfefc; }
   background:#fff; color:#14533d; border:1px solid #c4ded0;
 }
 .pricing-page .founding-checkout-available .pricing-trial-choice:hover { background:#ecf8ef; }
+
+#cookie-banner[hidden] { display: none; }
+#cookie-banner { background: #fff; color: #152b23; border-color: #dce8df; }
+#cookie-banner p { color: #36554a; min-width: min(240px, 100%); }
+#cookie-banner a { color: #196747; }
+#cookie-banner button[data-choice="declined"] { color: #153d2d; background: #edf5ef; }
+.visitor-privacy-settings { appearance: none; background: transparent; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

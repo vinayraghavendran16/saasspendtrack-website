@@ -86,14 +86,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- ═══ RB2B Visitor Tracking ═══ -->
-  <script>!function(key) {
-if (window.reb2b) return;
-window.reb2b = {loaded: true};
-var s = document.createElement("script");
-s.async = true;
-s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";
-document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);
-}("9NMMZHXZ35NW");</script>
+  <script src="/visitor-privacy.js" defer></script>
 </head>
 <body class="home-light product-home">
 
@@ -392,17 +385,6 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
   </div>
 </footer>
 
-  <!-- Cookie Banner (RB2B compliance) -->
-  <div id="cookie-banner" role="dialog" aria-label="Cookie consent" style="display:none;">
-    <div class="cookie-inner">
-      <p>We use cookies and tracking technologies-  including <a href="https://www.rb2b.com/privacy-policy" target="_blank" rel="noopener">RB2B</a>-  to identify website visitors and improve our service. By continuing, you agree to our <a href="https://saasspendtrack.com/privacy">Privacy Policy</a>. You can <a href="https://app.retention.com/optout" target="_blank" rel="noopener">opt out of visitor tracking</a> at any time.</p>
-      <div class="cookie-actions">
-        <button id="cookie-accept" class="btn btn-sm btn-primary">Accept</button>
-        <a href="https://app.retention.com/optout" target="_blank" rel="noopener" class="cookie-optout">Opt out of tracking</a>
-      </div>
-    </div>
-  </div>
-
   <script src="campaign-links.js"></script>
   <script src="product-tour.js" defer></script>
   <script>
@@ -496,19 +478,6 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
     trialLinks.forEach(link => link.addEventListener('click', () => {
       track('sst_trial_click', { placement: link.dataset.plg || 'homepage' });
     }));
-
-    // Cookie banner
-    (function(){
-      let consent;
-      try { consent = localStorage.getItem('cookie_consent'); } catch {}
-      if(!consent){
-        setTimeout(()=>document.getElementById('cookie-banner').style.display='flex',1200);
-      }
-      document.getElementById('cookie-accept').addEventListener('click',function(){
-        try { localStorage.setItem('cookie_consent','accepted'); } catch {}
-        document.getElementById('cookie-banner').style.display='none';
-      });
-    })();
 
     // PLG click tracking (fires to console; wire to analytics of choice)
     document.querySelectorAll('[data-plg]').forEach(el=>{

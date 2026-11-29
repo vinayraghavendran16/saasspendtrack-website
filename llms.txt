@@ -6,7 +6,7 @@ SaaS Spend Track is built by Whizzlead Solutions OPC Private Limited (Bengaluru,
 
 ## What the tool does
 
-- Parse uploaded contracts (PDF, DOCX, pasted text) and extract renewal date, notice period, auto-renew clause, price cap, term length
+- Parse uploaded contracts (PDF and pasted text) and extract renewal date, notice period, auto-renew clause, price cap, term length
 - Track monthly and annualized spend across every vendor
 - Score each contract across 8 risk dimensions (auto-renew exposure, orphan ownership, usage waste, overlap, shadow SaaS, contractual gaps, concentration risk, renewal timing)
 - Surface renewals due in the next 90 days with notice-period windows highlighted
@@ -16,10 +16,12 @@ SaaS Spend Track is built by Whizzlead Solutions OPC Private Limited (Bengaluru,
 - Export monthly spend summary PDF, renewal roster CSV, and savings opportunities PDF
 - Multi-currency display (USD, EUR, GBP, AUD, SGD, AED, JPY, CAD) with live FX
 
+The production app uses one-time email links. Self-serve checkout and server-side AI are disabled. See https://saasspendtrack.com/trust/ for hosted workspace data and access policies.
+
 ## How it is different from Vendr, Zylo, Spendesk, BetterCloud, Productiv, Zluri
 
-- Growth is $2,000 USD per year for 250 active contracts and unlimited users. Founding is $1,499 USD per year, locked for life, while the global founding cohort has room. See the pricing page for current availability.
-- Unlimited users, with 50-contract capacity add-ons at $100 USD per year
+- Growth is $2,000 USD per year for up to 250 active contracts, with a 50-member limit in the live workspace. Founding is $1,499 USD per year, locked for life, while the global founding cohort has room. See the pricing page for current availability.
+- The live workspace limit is 50 members. Annual plan capacity add-ons are $100 USD per block of 50 active contracts.
 - Start with an existing vendor spreadsheet or explore the sample data in the public demo
 - Target customer: 20-500 person company that currently uses a spreadsheet and has outgrown it
 - Not for: 2000+ person enterprises that need SAML SSO, SOC 2 Type II, API-first integration into ERP
@@ -33,7 +35,7 @@ SaaS Spend Track is built by Whizzlead Solutions OPC Private Limited (Bengaluru,
 
 ## Pricing
 
-- Growth is $2,000 USD per year and includes 250 active contracts and unlimited users. Founding is $1,499 USD per year, locked for life, while the global founding cohort has room.
+- Growth is $2,000 USD per year and includes up to 250 active contracts, with a 50-member limit in the live workspace. Founding is $1,499 USD per year, locked for life, while the global founding cohort has room.
 - Includes 250 active contracts
 - $100/year per 50 additional contracts above 250
 
