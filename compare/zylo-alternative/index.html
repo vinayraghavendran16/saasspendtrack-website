@@ -93,14 +93,7 @@
    .faq details[open] summary { margin-bottom: 8px; }
    .faq p { font-size: 14px; color: #344054; margin: 0; line-height: 1.6; }
   </style>
-  <script>!function(key) {
-if (window.reb2b) return;
-window.reb2b = {loaded: true};
-var s = document.createElement("script");
-s.async = true;
-s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";
-document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);
-}("9NMMZHXZ35NW");</script>
+  <script src="/visitor-privacy.js" defer></script>
 </head>
 <body class="home-light inner-page">
 
@@ -144,7 +137,7 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
   <p>The architecture required to do that (API integrations, data pipelines, SSO parsing, employee-to-app mapping, usage tracking) is also what makes it expensive and slow to deploy. You're paying for the discovery engine, whether or not you need it.</p>
 
   <h2>What SaaS Spend Track is actually for</h2>
-  <p>SaaS Spend Track assumes you already have a list of your SaaS tools. Maybe it's in a Google Sheet. Maybe it's in your head. The product takes that list, adds structure (renewal dates, notice periods, owners, contracts, usage), and gives you dashboards + exports + a natural-language query layer on top. It does not discover shadow SaaS automatically because it has no backend to connect to Okta.</p>
+  <p>SaaS Spend Track assumes you already have a list of your SaaS tools. Maybe it's in a Google Sheet. Maybe it's in your head. The product takes that list, adds structure (renewal dates, notice periods, owners, contracts, usage), and gives you dashboards + exports + a natural-language query layer on top. The live app does not discover SaaS automatically through Okta.</p>
   <p>For a 50-person company with 25 subscriptions, "discovery" takes 30 minutes with a CSV. You don't need an automated engine to find them.</p>
 
   <h2>Side-by-side</h2>
@@ -155,10 +148,10 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
       <tr><td>Target company size</td><td class="ok">20-500 employees</td><td>1,000-50,000+ employees</td></tr>
       <tr><td>Automated shadow SaaS discovery</td><td class="no">No (manual CSV import)</td><td class="ok">Yes (Okta, HRIS, accounting)</td></tr>
       <tr><td>Manual vendor + contract management</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
-      <tr><td>Contract parsing + risk scoring</td><td class="ok">8 risk dimensions, PDF/DOCX parse</td><td class="ok">Yes</td></tr>
+      <tr><td>Contract parsing + risk scoring</td><td class="ok">8 risk dimensions, PDF or text parse</td><td class="ok">Yes</td></tr>
       <tr><td>Renewal calendar + notice alerts</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
       <tr><td>Negotiation benchmarking (Zylo Discovery)</td><td class="no">No</td><td class="ok">Yes, large benchmark DB</td></tr>
-      <tr><td>SSO / SAML</td><td class="no">Confirm available sign-in options</td><td class="ok">Yes</td></tr>
+      <tr><td>SSO / SAML</td><td class="no">Email magic link</td><td class="ok">Yes</td></tr>
       <tr><td>SOC 2 Type II</td><td class="no">N/A</td><td class="ok">Yes</td></tr>
       <tr><td>Deploy time</td><td class="ok">Under 10 min</td><td>6-12 weeks</td></tr>
           </tbody>
@@ -178,7 +171,7 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
     <li>Headcount 20-500. The discovery feature Zylo charges premium for doesn't move the needle at this scale.</li>
     <li>You have 10-80 active SaaS vendors. You know what they are. The problem isn't finding them, it's managing them.</li>
     <li>Your budget for a SaaS management tool is in the low thousands, not low hundred-thousands.</li>
-    <li>You care enough about data location that "runs in your browser, nothing leaves this device" is an actual advantage, not just a marketing line.</li>
+    <li>You want to review the hosted workspace’s <a href="/trust/#data">data flow and storage location</a> before importing records.</li>
     <li>You want to be using the tool today, not twelve weeks from now.</li>
   </ul>
 
@@ -201,7 +194,7 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
     </details>
     <details>
       <summary>Can SaaS Spend Track discover shadow SaaS automatically?</summary>
-      <p>Not from SSO or expense data directly; the tool runs entirely in your browser so it has no API access to Okta, your accounting system, or your corporate cards. It identifies likely shadow SaaS by letting you import invoice data via CSV and flagging vendor names that don't match your approved subscription list. This is manual-import-based discovery, not real-time.</p>
+      <p>The live app does not discover tools automatically through SSO, accounting systems, or corporate cards. It identifies likely shadow SaaS by letting you import invoice data via CSV and flagging vendor names that don't match your approved subscription list. This is manual-import-based discovery, not real-time.</p>
     </details>
     <details>
       <summary>Does SaaS Spend Track have SSO?</summary>
