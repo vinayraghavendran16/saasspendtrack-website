@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-labelledby="title description">
-  <title id="title">SaaS Spend Track V1 platform architecture</title>
-  <desc id="description">The marketing site links to the Cloudflare Pages workspace. The browser sends session-authenticated requests to Pages Functions, which check membership and role before accessing Cloudflare D1. ZeptoMail delivers one-time email links. An encrypted D1 export supported an isolated restore rehearsal.</desc>
+  <title id="title">SaaS Spend Track platform architecture</title>
+  <desc id="description">The marketing site links to the Cloudflare Pages workspace. The browser sends session-authenticated requests to Pages Functions, which check membership and role before accessing Cloudflare D1. The configured email provider delivers one-time email links. If server AI is enabled, consent-gated requests go to Anthropic. Server AI is currently off in production. An encrypted D1 export supported an isolated restore rehearsal.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto-start-reverse">
       <path d="M0 0l10 5-10 5z" fill="#526b75"/>
@@ -20,7 +20,7 @@
   </defs>
 
   <rect width="1120" height="630" fill="#f7fafb"/>
-  <text x="26" y="43" class="heading">SaaS Spend Track V1</text>
+  <text x="26" y="43" class="heading">SaaS Spend Track</text>
   <text x="26" y="68" class="detail">Production platform and recovery boundary</text>
   <path d="M758 49h28" class="link"/>
   <text x="798" y="54" class="line-label">App flow</text>
@@ -53,12 +53,19 @@
   <rect x="871" y="318" width="223" height="127" rx="12" fill="#fff2e5" stroke="#e1ba96"/>
   <text x="891" y="344" class="group">TRANSACTIONAL EMAIL</text>
   <text x="891" y="381" class="label">ZeptoMail</text>
-  <text x="891" y="409" class="detail">Delivers one-time sign-in links</text>
+  <text x="891" y="409" class="detail">Production sign-in email</text>
 
   <rect x="871" y="481" width="223" height="107" rx="12" fill="#f1eef9" stroke="#c8bcdf"/>
   <text x="891" y="506" class="group">RELEASE RECOVERY</text>
   <text x="891" y="539" class="label">Encrypted export</text>
   <text x="891" y="562" class="detail">Restore tested in isolation</text>
+
+  <rect x="26" y="319" width="231" height="126" rx="12" fill="#f1eef9" stroke="#c8bcdf"/>
+  <text x="45" y="345" class="group">OPTIONAL AI PROCESSING</text>
+  <text x="45" y="381" class="label">Anthropic API</text>
+  <text x="45" y="409" class="detail">Server AI off in production</text>
+  <path d="M361 383h-100" class="link"/>
+  <text x="271" y="370" class="line-label">AI request</text>
 
   <path d="M257 179h103" class="link"/>
   <text x="274" y="166" class="line-label">Trial entry</text>

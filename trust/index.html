@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trust Center | SaaS Spend Track</title>
-<meta name="description" content="Review SaaS Spend Track’s V1 security controls, service providers, and evidence for vendor assessment.">
+<meta name="description" content="Review SaaS Spend Track’s security controls, service providers, and evidence for vendor assessment.">
 <link rel="canonical" href="https://saasspendtrack.com/trust/">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="/trust/trust.css">
@@ -19,7 +19,7 @@
   <div class="frame hero" id="overview">
     <div>
       <h1>Trust Center</h1>
-      <p>Review how SaaS Spend Track protects workspace access and handles subscription, contract, and invoice data.</p>
+      <p>See what SaaS Spend Track stores, when it shares data with a provider, and which controls your workspace can use.</p>
       <a class="button" href="#documents">Request security documents</a>
     </div>
     <aside aria-labelledby="review-title">
@@ -28,62 +28,158 @@
     </aside>
   </div>
   <nav class="section-nav" aria-label="Trust Center sections"><div class="frame">
-    <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#subprocessors">Subprocessors</a><a href="#documents">Documents</a><a href="#updates">Updates</a>
+    <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#data">Data handling</a><a href="#ai">AI processing</a><a href="#controls">Access &amp; security</a><a href="#integrations">Integrations</a><a href="#subprocessors">Providers</a><a href="#compliance">Compliance</a><a href="#documents">Documents</a><a href="#updates">Updates</a>
   </div></nav>
   <div class="frame sections">
     <section id="architecture" aria-labelledby="architecture-title">
       <div class="section-title">
-        <h2 id="architecture-title">V1 platform architecture</h2>
-        <p>How a browser session reaches the workspace API, where records are stored, and which services participate.</p>
+        <h2 id="architecture-title">platform architecture</h2>
+        <p>How a browser session reaches the workspace API, where records are stored, and which services process them.</p>
       </div>
       <figure class="architecture-figure">
         <p class="architecture-scroll-hint" id="architecture-scroll-hint">Scroll horizontally to explore the diagram.</p>
         <div class="architecture-scroll" role="region" aria-label="Scrollable platform diagram" aria-describedby="architecture-scroll-hint" tabindex="0">
-          <img src="/trust/v1-architecture.svg" width="1120" height="630" alt="V1 platform and data flows. A text description follows the diagram.">
+          <img src="/trust/architecture.svg" width="1120" height="630" alt="platform and data flows. A text description follows the diagram.">
         </div>
         <figcaption>
           <p>The public website links into the workspace app. Cloudflare Pages serves the app, and Pages Functions enforce session, membership, and role checks before reading or writing workspace records in D1. Revision checks protect newer saves.</p>
-          <p>ZeptoMail delivers one-time sign-in links. Contract text extraction can run in the browser. The release recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
-          <a href="/trust/v1-architecture.svg">Open full-size diagram</a>
+          <p>The configured email provider delivers one-time links. Contract text extraction can run in the browser. Optional Anthropic requests require workspace authorization. The recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
+          <a href="/trust/architecture.svg">Open full-size diagram</a>
         </figcaption>
       </figure>
     </section>
+    <section id="data" aria-labelledby="data-title">
+      <div class="section-title"><h2 id="data-title">Data handling and hosting</h2><p>The browser runs the app. Cloudflare Pages Functions handle authorized API requests over HTTPS, and Cloudflare D1 persists cloud workspace records.</p></div>
+      <div class="table-scroll" role="region" aria-label="Data inventory" tabindex="0">
+        <table class="trust-table" aria-label="Data inventory">
+          <thead><tr><th scope="col">Data</th><th scope="col">Storage and processing</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Sign-in and account access</th><td>D1 holds email addresses, account and membership records, invitations, trial and entitlement status, and records for expiring sign-in links and sessions. Transactional email sends the recipient address and relevant message content to the selected email provider.</td></tr>
+          <tr><th scope="row">Workspace records</th><td>Saved subscriptions, vendor and contract fields, invoices, renewals, settings, and imported rows are part of the workspace record in D1. Saved notes and free-text fields can contain confidential information supplied by your team.</td></tr>
+          <tr><th scope="row">Contracts and files</th><td>The local extraction path processes contract text in the browser. Saving extracted fields syncs them to D1. If you choose server AI extraction, the submitted text or PDF goes to Anthropic through Cloudflare. The extraction handler returns structured results and does not write the submitted PDF to D1.</td></tr>
+          <tr><th scope="row">Team Directory</th><td>The CSV importer reads a coded employee template or department headcounts in the browser. Saved records can include an employee code, department, role band, cost centre, region, and start month. These records sync to D1. Use pseudonymous codes and omit direct identifiers. Team Directory entries do not grant app access.</td></tr>
+          <tr><th scope="row">Browser storage and downloads</th><td>Preferences, app shell assets, and unsynced recovery drafts can remain in the browser. Workspace JSON and invoice CSV downloads are copies on your device. Handle downloaded copies under your own retention policy.</td></tr>
+          <tr><th scope="row">Operational records</th><td>D1 supports account activity, sign-in throttling, trial delivery records and scoped audit events. AI egress records are described in <a href="#ai">AI processing</a>. Transactional mail health diagnostics record provider and outcome.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-block">
+        <h3>Servers and data residency</h3>
+        <p>Cloudflare Pages and Pages Functions serve the app on Cloudflare’s network. The production D1 database shows Asia Pacific as its region. Cloudflare shows no jurisdiction restriction and read replication is disabled. Preview environments use separate database bindings for synthetic validation. Database location, request execution, and external provider processing are separate boundaries. Request written confirmation if you need a contractual residency commitment. <a href="https://developers.cloudflare.com/d1/configuration/data-location/">Cloudflare D1 location documentation</a></p>
+        <h3>Retention, export and deletion</h3>
+        <p>Trial expiry pauses access. Workspace owners can request retention or erasure through the <a href="#contact">data rights contact</a>. Include workspace name and contact us from the owner address. Ask about export availability after expiry, applicable retention windows, and how backup or legal obligations affect erasure. Restore testing used an encrypted export in an isolated environment.</p>
+      </div>
+    </section>
+    <section id="ai" aria-labelledby="ai-title">
+      <div class="section-title"><h2 id="ai-title">AI processing</h2><p>Ask Track can answer supported questions locally from workspace data. Server-side AI is disabled in production. The flows below describe what is sent to Anthropic if server AI is enabled for a deployment and authorized by the workspace owner.</p></div>
+      <div class="table-scroll" role="region" aria-label="AI feature data flows" tabindex="0">
+        <table class="trust-table" aria-label="AI feature data flows">
+          <thead><tr><th scope="col">Feature</th><th scope="col">What can be sent to Anthropic</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Ask AI in Ask Track</th><td>Your question and a computed snapshot of vendor names, categories, teams, spend, currency, seat counts, renewal dates, selected contract terms, and invoice totals and counts. The standard snapshot excludes raw contract files and Team Directory rows. Information typed into the question is sent as part of the question.</td></tr>
+          <tr><th scope="row">AI contract extraction</th><td>The contract text or PDF you submit. The model returns extracted fields for review before you save them. Use local extraction or enter terms manually when you need to keep the submitted document out of the AI path.</td></tr>
+          <tr><th scope="row">Generated demo presets</th><td>The company website and region details you supply. The optional flow uses public website information to generate a sample workspace.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-block">
+        <h3>Consent, policy lock and audits</h3>
+        <p>Server AI requires an authenticated, entitled workspace user, current workspace-level consent and a configured provider. Only the workspace owner can enable or lock AI. Owners and admins can revoke consent. A locked workspace or platform-wide disable setting blocks provider calls.</p>
+        <p>Before sending a request, the gateway checks consent and writes an authorization event. Egress audit records contain the workspace, operation, outcome, timestamp, and request identifier. Prompt text, PDFs, and model responses are outside this audit record. Revocation stops future requests and does not recall data already sent.</p>
+        <h3>Provider terms</h3>
+        <p>Provider-side retention and processing follow the applicable Anthropic API terms. Request confirmation of contractual terms and regional routing for your review. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic API retention policy</a></p>
+      </div>
+    </section>
     <section id="controls" aria-labelledby="controls-title">
-      <div class="section-title"><h2 id="controls-title">Security controls</h2><p>Controls and evidence for the trial-only V1 release.</p></div>
+      <div class="section-title"><h2 id="controls-title">Security controls</h2><p>Controls and evidence for the live workspace.</p></div>
+      <div class="detail-block">
+        <h3>Identity and session controls</h3>
+        <p>Production sign-in uses a single-use email link. The session cookie is Secure, HttpOnly and SameSite=Lax. Signing out invalidates the server session. Backend checks require active membership and apply trial and entitlement rules to protected actions. Workspace writes are scoped to the account and checked against the latest revision.</p>
+      </div>      <div class="table-scroll" role="region" aria-label="Access levels" tabindex="0">
+        <table class="trust-table" aria-label="Access levels">
+          <thead><tr><th scope="col">Access level</th><th scope="col">Permissions and boundaries</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Workspace member</th><td>Uses entitled workspace features and works with shared records. A Team Directory record is a reporting record and is separate from membership.</td></tr>
+          <tr><th scope="row">Workspace admin</th><td>Can manage teammates within role restrictions and revoke AI consent. Owner-only actions remain restricted.</td></tr>
+          <tr><th scope="row">Workspace owner</th><td>Can manage membership and role assignments within the workspace and enable, revoke, or lock AI. The owner role is protected from removal or reassignment through team management.</td></tr>
+          <tr><th scope="row">Privileged platform access</th><td>Internal platform and support administration use separate authorization checks. Holding a workspace role does not grant platform privileges.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-block">
+        <h3>Security review and incident reporting</h3>
+        <p>Release verification covers workspace isolation, sign-out and replay, stale writes, and recovery. Send suspected incidents or vulnerabilities to the <a href="#contact">security contact</a>. For procurement, request the latest assessment scope, incident response process, recovery evidence, and any contractual commitments.</p>
+      </div>
       <div class="cards">
         <article><h3>Identity and access</h3><p>Users sign in with a single-use email link. Workspace membership and roles scope access to shared records. Platform administration has a separate access check.</p><details><summary>Verification evidence</summary><p>Production signup and private founder access passed. Isolated preview checks covered rejection of a consumed link and invalidation of an old session after sign-out.</p></details></article>
         <article><h3>Workspace isolation</h3><p>Backend authorization scopes reads and writes to the signed-in workspace. Revision checks protect newer records from stale saves.</p><details><summary>Verification evidence</summary><p>In the isolated preview, two synthetic accounts saw separate records. Writing from one workspace preserved the other workspace’s record and revision.</p></details></article>
-        <article><h3>Backup and recovery</h3><p>The V1 release included an encrypted export and a restore rehearsal in an isolated database.</p><details><summary>Verification evidence</summary><p>The rehearsal checked record preservation, database integrity, and foreign keys. The rollback build advanced the workspace revision on a successful save.</p></details></article>
+        <article><h3>Backup and recovery</h3><p>The release included an encrypted export and a restore rehearsal in an isolated database.</p><details><summary>Verification evidence</summary><p>The rehearsal checked record preservation, database integrity, and foreign keys. The rollback build advanced the workspace revision on a successful save.</p></details></article>
         <article><h3>Contract processing</h3><p>The contract text extractor can run in your browser. Server-side extraction is subject to workspace consent when enabled.</p><details><summary>Verification evidence</summary><p>A signed-in synthetic workflow extracted contract terms locally and displayed the resulting notice deadline after reload.</p></details></article>
       </div>
     </section>
-    <section id="subprocessors" aria-labelledby="providers-title">
-      <div class="section-title"><h2 id="providers-title">Subprocessors and service providers</h2><p>Providers relevant to app hosting, authentication, and optional processing. Request the current processor list and applicable terms for your deployment.</p></div>
-      <dl class="rows">
-        <div><dt>Cloudflare</dt><dd>Application hosting, API runtime, and D1 workspace storage.</dd></div>
-        <div><dt>ZeptoMail</dt><dd>Transactional email delivery for authentication links.</dd></div>
-        <div><dt>Anthropic</dt><dd>Relevant to AI workflows where server processing is enabled and consented.</dd></div>
-      </dl>
+    <section id="integrations" aria-labelledby="integrations-title">
+      <div class="section-title"><h2 id="integrations-title">Integrations and imports</h2><p>Connector templates, manual import, and authenticated API pulls have different data flows. Confirm the method you plan to use.</p></div>
+      <div class="table-scroll" role="region" aria-label="Integration data flows" tabindex="0">
+        <table class="trust-table" aria-label="Integration data flows">
+          <thead><tr><th scope="col">Method</th><th scope="col">Where data goes</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Manual entry, CSV and exports</th><td>CSV files are parsed in the browser. Rows you accept and save sync to D1. Use this path when you want to review fields before saving.</td></tr>
+          <tr><th scope="row">Google Sheets import</th><td>Cloudflare fetches CSV from Google for a sheet your link can access and returns rows for review. This uses a publicly shared link. Use local CSV import for a private sheet.</td></tr>
+          <tr><th scope="row">Direct API pulls, where available</th><td>A user-initiated pull sends the supplied API credential and request details through Cloudflare to the selected provider over HTTPS. The generic pull handler fetches and returns rows for review. Imported rows become workspace records when saved. A template does not imply a verified production OAuth integration or background sync.</td></tr>
+          <tr><th scope="row">Identity and directory integrations</th><td>Connector listings and the integration roadmap describe available import paths and future integrations. Team Directory imports do not provision sign-in accounts. Contact us to verify a provider and its scope before connecting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="subprocessors" aria-labelledby="subprocessors-title">
+      <div class="section-title"><h2 id="subprocessors-title">Subprocessors and service providers</h2><p>The provider that receives data depends on whether you visit the website, sign in, or choose an optional workflow.</p></div>
+      <div class="table-scroll" role="region" aria-label="Providers and processing" tabindex="0">
+        <table class="trust-table" aria-label="Providers and processing">
+          <thead><tr><th scope="col">Provider</th><th scope="col">Scope and data</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Cloudflare</th><td>Hosting, app request processing, and D1 storage. Receives app traffic, workspace records and operational data according to the workflow.</td></tr>
+          <tr><th scope="row">Zoho ZeptoMail</th><td>Configured production provider for transactional email, including sign-in links, invitations, and enabled lifecycle messages. Receives recipient address and message content, including the link when applicable.</td></tr>
+          <tr><th scope="row">Resend</th><td>Supported alternate for transactional email. Production uses ZeptoMail. Resend is used only if explicitly selected. Receives the same types of email delivery data when selected. The app does not automatically send a failed message to both providers.</td></tr>
+          <tr><th scope="row">Anthropic</th><td>Optional AI provider. Receives only the data submitted for enabled <a href="#ai">AI workflows</a> through the workspace consent gate.</td></tr>
+          <tr><th scope="row">RB2B / Retention.com</th><td>Public website visitor identification. The <a href="/privacy">Privacy Policy</a> describes website tracking and how to opt out.</td></tr>
+          <tr><th scope="row">Customer-selected services</th><td>Google Sheets and configured external APIs receive requests when a user starts the corresponding import. Their processing terms apply to that service.</td></tr>
+          <tr><th scope="row">Razorpay</th><td>Payment provider associated with historical payment records and reconciliation. The live trial does not require a card and self-serve checkout is paused.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="detail-block">For the current contractual subprocessor list, processing locations and change terms, <a href="mailto:hello@saasspendtrack.com?subject=Subprocessor%20and%20data%20location%20review">request provider details</a>.</p>
+    </section>
+    <section id="compliance" aria-labelledby="compliance-title">
+      <div class="section-title"><h2 id="compliance-title">Compliance roadmap</h2><p>The roadmap describes preparation work. Independent assurance and contractual privacy obligations are assessed separately.</p></div>
+      <div class="table-scroll" role="region" aria-label="Compliance roadmap" tabindex="0">
+        <table class="trust-table" aria-label="Compliance roadmap">
+          <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Scope</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">SOC 2 Type II</th><td>Readiness roadmap</td><td>Define scope and collect operating evidence for access reviews, change management, incident response, vendor management, and backup recovery. A SOC 2 Type II report is not available.</td></tr>
+          <tr><th scope="row">GDPR readiness</th><td>Privacy roadmap</td><td>Document processing roles and transfers, review DPA and processor terms, and formalize rights requests, retention, deletion and incident handling. Request applicable privacy terms for your use case.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <section id="documents" aria-labelledby="documents-title">
       <div class="section-title"><h2 id="documents-title">Security documents</h2><p>Request the documents your team needs for vendor review.</p></div>
       <div class="rows documents">
-        <article><div><h3>V1 platform architecture</h3><p>Hosting boundaries, identity flow, workspace data, and recovery.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20V1%20platform%20architecture">Request architecture<span class="sr-only"> PDF</span></a></article>
+        <article><div><h3>platform architecture</h3><p>Hosting boundaries, identity flow, workspace data, and recovery.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20platform%20architecture">Request architecture<span class="sr-only"> PDF</span></a></article>
         <article><div><h3>Vendor security evaluation guide</h3><p>Evidence to request and a worksheet for approving a controlled pilot.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20vendor%20security%20evaluation%20guide">Request evaluation guide</a></article>
-        <article><div><h3>V1 acceptance test summary</h3><p>Tested workflows, expected results, and scope limits.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20V1%20acceptance%20test%20summary">Request test summary</a></article>
-        <article><div><h3>Defensive security assessment</h3><p>Internal review findings and the scope of available evidence.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20V1%20defensive%20security%20assessment">Request assessment</a></article>
+        <article><div><h3>acceptance test summary</h3><p>Tested workflows, expected results, and scope limits.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20acceptance%20test%20summary">Request test summary</a></article>
+        <article><div><h3>Defensive security assessment</h3><p>Internal review findings and the scope of available evidence.</p></div><a href="mailto:hello@saasspendtrack.com?subject=Request%20defensive%20security%20assessment">Request assessment</a></article>
       </div>
     </section>
     <section id="updates" aria-labelledby="updates-title">
       <div class="section-title"><h2 id="updates-title">Updates</h2></div>
-      <div class="rows update"><time datetime="2026-11-29">29 Nov 2026</time><div><h3>Trial-only V1 went live</h3><p>Email signup and a fresh workspace were verified in production. Release UAT covered subscription search and clearing filters, workspace JSON and invoice CSV exports, and the expired-trial screen.</p></div></div>
+      <div class="rows update"><time datetime="2026-11-29">29 Nov 2026</time><div><h3>The workspace trial went live</h3><p>Email signup and a fresh workspace were verified in production. Release UAT covered subscription search and clearing filters, workspace JSON and invoice CSV exports, and the expired-trial screen.</p></div></div>
     </section>
-    <section class="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact us</h2>
       <div class="contact-links">
         <a href="mailto:hello@saasspendtrack.com?subject=Security%20review">Send a security questionnaire</a>
         <a href="mailto:hello@saasspendtrack.com?subject=Security%20report">Report a security concern</a>
-        <a href="mailto:hello@saasspendtrack.com?subject=Workspace%20data%20request">Request retention or erasure</a>
+        <a href="mailto:support@saasspendtrack.com?subject=Workspace%20data%20request">Request retention or erasure</a>
       </div>
       <p>For a data request, include the workspace name and write from the owner email. Keep credentials and customer records out of the initial message.</p>
     </section>
