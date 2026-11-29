@@ -28,9 +28,26 @@
     </aside>
   </div>
   <nav class="section-nav" aria-label="Trust Center sections"><div class="frame">
-    <a href="#overview">Overview</a><a href="#controls">Controls</a><a href="#subprocessors">Subprocessors</a><a href="#documents">Documents</a><a href="#updates">Updates</a>
+    <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#subprocessors">Subprocessors</a><a href="#documents">Documents</a><a href="#updates">Updates</a>
   </div></nav>
   <div class="frame sections">
+    <section id="architecture" aria-labelledby="architecture-title">
+      <div class="section-title">
+        <h2 id="architecture-title">V1 platform architecture</h2>
+        <p>How a browser session reaches the workspace API, where records are stored, and which services participate.</p>
+      </div>
+      <figure class="architecture-figure">
+        <p class="architecture-scroll-hint" id="architecture-scroll-hint">Scroll horizontally to explore the diagram.</p>
+        <div class="architecture-scroll" role="region" aria-label="Scrollable platform diagram" aria-describedby="architecture-scroll-hint" tabindex="0">
+          <img src="/trust/v1-architecture.svg" width="1120" height="630" alt="V1 platform and data flows. A text description follows the diagram.">
+        </div>
+        <figcaption>
+          <p>The public website links into the workspace app. Cloudflare Pages serves the app, and Pages Functions enforce session, membership, and role checks before reading or writing workspace records in D1. Revision checks protect newer saves.</p>
+          <p>ZeptoMail delivers one-time sign-in links. Contract text extraction can run in the browser. The release recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
+          <a href="/trust/v1-architecture.svg">Open full-size diagram</a>
+        </figcaption>
+      </figure>
+    </section>
     <section id="controls" aria-labelledby="controls-title">
       <div class="section-title"><h2 id="controls-title">Security controls</h2><p>Controls and evidence for the trial-only V1 release.</p></div>
       <div class="cards">
@@ -59,7 +76,7 @@
     </section>
     <section id="updates" aria-labelledby="updates-title">
       <div class="section-title"><h2 id="updates-title">Updates</h2></div>
-      <div class="rows update"><time datetime="2026-11-29">29 Nov 2026</time><div><h3>Trial-only V1 went live</h3><p>Email signup and a fresh workspace were verified in production. Subscription, contract, invoice, renewal, export, and expiry paths were exercised within the release UAT scope.</p></div></div>
+      <div class="rows update"><time datetime="2026-11-29">29 Nov 2026</time><div><h3>Trial-only V1 went live</h3><p>Email signup and a fresh workspace were verified in production. Release UAT covered subscription search and clearing filters, workspace JSON and invoice CSV exports, and the expired-trial screen.</p></div></div>
     </section>
     <section class="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact us</h2>
