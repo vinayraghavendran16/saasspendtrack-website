@@ -145,11 +145,11 @@ document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.g
   <p>Nobody was building what we actually needed: structured enough to replace the spreadsheet, light enough to deploy in an afternoon, priced like a tool instead of a platform. So I built it.</p>
 
   <h2>The architectural bet</h2>
-  <p>For information about workspace data and privacy, see our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <p>The signed-in app syncs workspace records so teammates can use the same data. See the <a href="/trust/">Trust Center</a> for hosting, data flows, access controls, and provider details.</p>
   <p>Three things follow from that choice:</p>
   <ul>
-    <li><b>Your data never leaves your machine.</b> There is no vendor-side breach surface. Your compliance team gets a one-sentence answer to the data-residency question.</li>
-    <li><b>The pricing can stay flat.</b> No per-user infrastructure cost on my side means no per-user pricing on yours. $2,000/year covers the tool, every feature, unlimited users on the same workspace.</li>
+    <li><b>Your workspace is shared and scoped.</b> Saved records sync to Cloudflare D1. Some workflows, including local contract text extraction, run in the browser. Optional AI processing is governed by workspace consent.</li>
+    <li><b>The pricing can stay flat.</b> See <a href="/pricing/">annual pricing and plan availability</a>.</li>
     <li><b>Confirm requirements before rollout.</b> Contact us about identity providers, integrations, or security requirements.</li>
   </ul>
 
