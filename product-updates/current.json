@@ -1,7 +1,15 @@
 {
-  "verifiedAppCommit": "01589753413583fbf562b4a20b912fb283be3aa4",
+  "verifiedAppCommit": "adb447abfa9e536266b5f871c0edf585de290451",
   "verifiedOn": "2026-11-30",
   "releases": [
+    {
+      "title": "Review pricing extracted from contract PDFs",
+      "items": [
+        "Read supported pricing tables in your browser and review the line items and source totals before confirming spend.",
+        "Review full-term value and average annual cost when the source totals, term and line items reconcile. Unresolved pricing stays pending review.",
+        "Uploaded documents that cannot be verified as contracts are skipped instead of creating subscription drafts."
+      ]
+    },
     {
       "title": "Review contract evidence before acting on a renewal",
       "items": [
