@@ -1453,3 +1453,29 @@ body.inner-page { background:#fcfefc; }
 .snapshot-panel { margin: 0; }
 .snapshot-panel img, .workflow-snapshot img { display: block; width: 100%; height: auto; }
 .workflow-art.workflow-snapshot { padding: 0; min-height: 0; overflow: hidden; background: #f6f8fa; }
+
+/* Shared public website controls */
+.btn, .pricing-cta, .site-cta, .trust-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 9px 16px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+.btn-lg { min-height: 46px; padding: 12px 22px; }
+.btn:focus-visible, .pricing-cta:focus-visible, .site-cta:focus-visible, .trust-download-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.btn, .pricing-cta, .site-cta, .trust-download-button):hover { transform: translateY(-2px); }
+  :is(.btn, .pricing-cta, .site-cta, .trust-download-button):active { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .pricing-cta, .site-cta, .trust-download-button):is(:hover, :active) { transform: none; }
+  :is(.btn, .pricing-cta, .site-cta, .trust-download-button) { transition: none; }
+}
