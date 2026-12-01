@@ -1,5 +1,11 @@
 /* Shared responsive navigation and entrance effects for the marketing pages. */
 (() => {
+  for (const link of document.querySelectorAll('a.site-login, a.site-menu-login, a.site-trial, a[data-trial-cta]')) {
+    const destination = new URL(link.href);
+    if (destination.origin !== 'https://app.saasspendtrack.com' || destination.pathname !== '/') continue;
+    destination.searchParams.set('mode', link.matches('.site-login, .site-menu-login') ? 'login' : 'trial');
+    link.href = destination.href;
+  }
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('#site-menu');
   const toggle = header.querySelector('.site-menu-toggle');
