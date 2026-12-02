@@ -1,5 +1,5 @@
 {
-  "verifiedAppCommit": "3c26b1e46ee51ade3ad3121800310eb44ea835ff",
+  "verifiedAppCommit": "2afe90859cf74f5510d3d7726310d7cd239f79ec",
   "verifiedOn": "2026-12-03",
   "releases": [
     {
@@ -40,5 +40,6 @@
       "title": "Vendor and SKU-level licence usage from supported first-party reports and APIs, with source coverage visible",
       "status": "Exploring"
     }
-  ]
+  ],
+  "verifiedAppDeployment": "7cd31540-ca83-4056-8c17-747b6f4bd131"
 }
