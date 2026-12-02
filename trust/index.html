@@ -97,7 +97,7 @@
       <div class="section-title"><h2 id="controls-title">Security controls</h2><p>Controls and evidence for the live workspace.</p></div>
       <div class="detail-block">
         <h3>Identity and session controls</h3>
-        <p>Production sign-in uses a single-use email link. The session cookie is Secure, HttpOnly and SameSite=Lax. Signing out invalidates the server session. Backend checks require active membership and apply trial and entitlement rules to protected actions. Workspace writes are scoped to the account and checked against the latest revision.</p>
+        <p>First-time sign-in uses a single-use email link. Returning users can keep using email links or sign in with a Google or Microsoft account they have connected. The session cookie is Secure, HttpOnly and SameSite=Lax. Signing out invalidates the server session. Backend checks require active membership and apply trial and entitlement rules to protected actions. Workspace writes are scoped to the account and checked against the latest revision.</p>
       </div>      <div class="table-scroll" role="region" aria-label="Access levels" tabindex="0">
         <table class="trust-table" aria-label="Access levels">
           <thead><tr><th scope="col">Access level</th><th scope="col">Permissions and boundaries</th></tr></thead>
@@ -142,6 +142,7 @@
           <tbody>
           <tr><th scope="row">Cloudflare</th><td>Hosting, app request processing, and D1 storage. Receives app traffic, workspace records and operational data according to the workflow.</td></tr>
           <tr><th scope="row">Zoho ZeptoMail</th><td>Configured production provider for transactional email, including sign-in links, invitations, and enabled lifecycle messages. Receives recipient address and message content, including the link when applicable.</td></tr>
+          <tr><th scope="row">Google and Microsoft</th><td>Optional sign-in providers. When you choose to connect or sign in with one of them, the selected provider handles authentication and returns an identity response to SaaS Spend Track.</td></tr>
           <tr><th scope="row">Resend</th><td>Supported alternate for transactional email. Production uses ZeptoMail. Resend is used only if explicitly selected. Receives the same types of email delivery data when selected. The app does not automatically send a failed message to both providers.</td></tr>
           <tr><th scope="row">Anthropic</th><td>Optional AI provider. Receives only the data submitted for enabled <a href="#ai">AI workflows</a> through the workspace consent gate.</td></tr>
           <tr><th scope="row">Frankfurter</th><td>Where currency-code lookups are requested, the browser sends currency codes without workspace amounts or vendor records. Saved workspace totals use the workspace currency.</td></tr>
