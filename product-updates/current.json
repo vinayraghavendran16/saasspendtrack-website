@@ -1,7 +1,22 @@
 {
-  "verifiedAppCommit": "adb447abfa9e536266b5f871c0edf585de290451",
-  "verifiedOn": "2026-11-30",
+  "verifiedAppCommit": "3c26b1e46ee51ade3ad3121800310eb44ea835ff",
+  "verifiedOn": "2026-12-03",
   "releases": [
+    {
+      "title": "Start with Growth and continue on Free",
+      "items": [
+        "Get seven days of Growth with a new workspace, then continue automatically on Free. No credit card is required.",
+        "On Free, edit up to 10 active contracts with up to two workspace members. Your saved records stay in your workspace.",
+        "Workspace owners can choose an available Founding or Growth annual plan in the app and pay through Razorpay."
+      ]
+    },
+    {
+      "title": "Sign in with Google or Microsoft",
+      "items": [
+        "Start your trial and sign in the first time with a single-use email link.",
+        "Connect Google or Microsoft after signing in. Use the connected account on your next visit, or keep signing in with email links."
+      ]
+    },
     {
       "title": "Review pricing extracted from contract PDFs",
       "items": [
@@ -21,10 +36,6 @@
     }
   ],
   "roadmap": [
-    {
-      "title": "Google and Microsoft sign-in for eligible workspaces",
-      "status": "In development"
-    },
     {
       "title": "Vendor and SKU-level licence usage from supported first-party reports and APIs, with source coverage visible",
       "status": "Exploring"
