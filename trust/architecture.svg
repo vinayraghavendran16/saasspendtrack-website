@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-labelledby="title description">
   <title id="title">SaaS Spend Track platform architecture</title>
-  <desc id="description">The marketing site links to the Cloudflare Pages workspace. The browser sends session-authenticated requests to Pages Functions, which check membership and role before accessing Cloudflare D1. The configured email provider delivers one-time email links. If server AI is enabled, consent-gated requests go to Anthropic. Server AI is currently off in production. An encrypted D1 export supported an isolated restore rehearsal.</desc>
+  <desc id="description">The marketing site links to the Cloudflare Pages workspace. The browser sends session-authenticated requests to Pages Functions, which check membership and role before accessing Cloudflare D1. The configured email provider delivers one-time email links. Private Cloudflare R2 stores uploaded contract originals for background processing. If server AI is enabled, consent-gated requests go to Anthropic. Server AI is currently off in production. An encrypted D1 export supported an isolated restore rehearsal.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto-start-reverse">
       <path d="M0 0l10 5-10 5z" fill="#526b75"/>
@@ -38,7 +38,7 @@
   <text x="380" y="165" class="label">Workspace browser app</text>
   <text x="380" y="188" class="detail">Cloudflare Pages · app.saasspendtrack.com</text>
   <text x="380" y="210" class="detail">Subscriptions, contracts, invoices and renewals</text>
-  <text x="380" y="232" class="detail">Local drafts and contract text extraction</text>
+  <text x="380" y="232" class="detail">Contract uploads and saved reviews</text>
   <text x="380" y="254" class="detail">Workspace JSON and invoice CSV exports</text>
 
   <rect x="362" y="333" width="400" height="106" rx="10" class="tile" stroke="#b7d5cf"/>
