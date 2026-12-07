@@ -1,14 +1,21 @@
 (() => {
   const measurementId = 'G-S1JFMW83CE';
   const preferenceKey = '__Secure-sst-analytics-choice';
+  const campaignCookie = '__Secure-sst-campaign';
+  const campaignLifetime = 30 * 24 * 60 * 60;
+  const touchFields = { source: 'utm_source', medium: 'utm_medium', campaign: 'utm_campaign', content: 'utm_content' };
   const cookieScope = '; Path=/; Domain=saasspendtrack.com; SameSite=Lax; Secure';
   const optedOutKey = 'ga-disable-' + measurementId;
   const adConsent = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
   let providerLoaded = false;
 
+  function readCookie(key) {
+    return document.cookie.split('; ').find(cookie => cookie.startsWith(key + '='))?.slice(key.length + 1);
+  }
+
   function readChoice() {
-    return document.cookie.split('; ').find(cookie => cookie.startsWith(preferenceKey + '='))?.split('=')[1];
+    return readCookie(preferenceKey);
   }
 
   function hasSafeTrackingUrl(url) {
@@ -33,11 +40,59 @@
     return { page_location: page.href, page_referrer: referrer ? referrer.origin + '/' : '' };
   }
 
+  function cleanTouch(touch) {
+    if (!touch || typeof touch !== 'object' || typeof touch.path !== 'string' ||
+      !/^\/[a-z0-9/-]{0,159}$/i.test(touch.path)) return null;
+    const clean = { path: touch.path };
+    for (const field of Object.keys(touchFields)) {
+      const value = touch[field];
+      if (typeof value === 'string' && /^[a-z0-9_-][a-z0-9._-]{0,79}$/i.test(value)) clean[field] = value;
+    }
+    if (typeof touch.referrer === 'string' && /^[a-z0-9.-]{1,120}$/i.test(touch.referrer)) {
+      clean.referrer = touch.referrer;
+    }
+    return clean;
+  }
+
+  function captureCampaign(context) {
+    const page = new URL(context.page_location);
+    const referrer = context.page_referrer ? new URL(context.page_referrer) : null;
+    const touch = { path: page.pathname };
+    for (const [field, param] of Object.entries(touchFields)) {
+      const value = page.searchParams.get(param);
+      if (value) touch[field] = value;
+    }
+    if (referrer && referrer.hostname !== 'saasspendtrack.com' &&
+      !referrer.hostname.endsWith('.saasspendtrack.com')) touch.referrer = referrer.hostname;
+
+    const current = Math.floor(Date.now() / 1000);
+    let saved = null;
+    try {
+      const stored = JSON.parse(decodeURIComponent(readCookie(campaignCookie) || 'null'));
+      if (stored?.v === 1 && Number.isInteger(stored.expiresAt) &&
+        stored.expiresAt > current && stored.expiresAt <= current + campaignLifetime) {
+        const first = cleanTouch(stored.first);
+        if (first) saved = { v: 1, expiresAt: stored.expiresAt, first, last: cleanTouch(stored.last) };
+      }
+    } catch {}
+    const known = Boolean(touch.source || touch.medium || touch.campaign || touch.referrer);
+    const updated = saved || { v: 1, expiresAt: current + campaignLifetime, first: touch, last: null };
+    const last = updated.last;
+    if (known && (!last || [...Object.keys(touchFields), 'referrer'].some(field => touch[field] !== last[field]))) {
+      updated.last = touch;
+    } else if (saved) {
+      return;
+    }
+    document.cookie = campaignCookie + '=' + encodeURIComponent(JSON.stringify(updated)) +
+      '; Max-Age=' + (updated.expiresAt - current) + cookieScope;
+  }
+
   function loadAnalytics() {
     if (providerLoaded || readChoice() !== 'allowed') return;
     const context = measurementContext();
     // The Google tag can inspect the browser URL itself, so block loading on any unsafe URL.
     if (!context) return;
+    captureCampaign(context);
     providerLoaded = true;
     window[optedOutKey] = false;
     const queue = window.sstAnalyticsLayer ||= [];
@@ -60,6 +115,7 @@
 
   function stopAnalytics() {
     window[optedOutKey] = true;
+    document.cookie = campaignCookie + '=; Max-Age=0' + cookieScope;
     for (const cookie of document.cookie.split('; ')) {
       const name = cookie.split('=')[0];
       if (/^_ga(?:_[a-z0-9]+)?$/i.test(name)) {
