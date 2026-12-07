@@ -1,15 +1,15 @@
 // Renewal rules for the browser-only contract checker.
 const WORD_NUMS = { one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, twenty:20, thirty:30, sixty:60, ninety:90 };
-function wordToNum(s) { if (!s) return null; s = s.toLowerCase(); return WORD_NUMS[s] ?? (isNaN(+s) ? null : +s); }
+export function wordToNum(s) { if (!s) return null; s = s.toLowerCase(); return WORD_NUMS[s] ?? (isNaN(+s) ? null : +s); }
 
-function findMatch(text, patterns) {
+export function findMatch(text, patterns) {
   for (const re of patterns) {
     const m = text.match(re);
     if (m) return m;
   }
   return null;
 }
-function snippetAround(text, matchIndex, matchLen, radius = 90) {
+export function snippetAround(text, matchIndex, matchLen, radius = 90) {
   const start = Math.max(0, matchIndex - radius);
   const end = Math.min(text.length, matchIndex + matchLen + radius);
   let s = text.slice(start, end).replace(/\s+/g, ' ').trim();
