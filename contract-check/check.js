@@ -17,6 +17,8 @@ const sampleButton = document.querySelector('#sample-contract');
 let checkNumber = 0;
 let pdfTask;
 
+for (const link of document.querySelectorAll('[data-trial-cta]')) updateCampaignLink(link);
+
 function parseRenewalDates(text) {
   const dates = new Map();
   const months = 'january february march april may june july august september october november december'.split(' ');
@@ -109,6 +111,13 @@ function render(text) {
     for (const excerpt of new Set(excerpts)) results.append(element('blockquote', excerpt));
   }
   results.append(element('p', 'Check these terms against the signed agreement and any amendments.'));
+
+  const trackOneRenewal = deadline && text !== sample;
+  const trialLink = element('a', trackOneRenewal ? 'Track this renewal for free' : 'Track your renewals for free');
+  trialLink.href = 'https://app.saasspendtrack.com/?mode=trial';
+  trialLink.className = 'btn btn-primary';
+  updateCampaignLink(trialLink);
+  results.append(trialLink, element('p', 'Add your contract in the workspace to save its details.'));
   results.hidden = false;
   results.focus();
 }
