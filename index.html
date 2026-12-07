@@ -80,9 +80,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1829'/%3E%3Crect x='6' y='18' width='5' height='8' rx='1.5' fill='%2322C55E'/%3E%3Crect x='13.5' y='12' width='5' height='14' rx='1.5' fill='%2322C55E'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%2322C55E'/%3E%3C/svg%3E">
 
   <!-- ═══ Fonts ═══ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 
   <script src="/visitor-privacy.js" defer></script>
@@ -257,6 +255,8 @@
       <a href="https://saasspendtrack.com/faq/">FAQ</a>
       <a href="/trust/">Trust Center</a>
       <a href="https://saasspendtrack.com/privacy">Privacy</a>
+      <a href="https://www.youtube.com/@SaaSSpendTrack" rel="noreferrer">YouTube</a>
+      <a href="https://www.instagram.com/saasspendtrack/" rel="noreferrer">Instagram</a>
       <a href="mailto:hello@saasspendtrack.com">Contact</a>
     </nav>
   </div>
@@ -316,21 +316,8 @@
     const description = document.querySelector('#hero-description');
     const params = new URL(location.href).searchParams;
     const requestedHook = params.get('hook');
-    let assignedHook;
-    try {
-      assignedHook = localStorage.getItem('sst-home-hook-v1');
-      if (!hooks.has(assignedHook)) {
-        assignedHook = [...hooks.keys()][Math.floor(Math.random() * hooks.size)];
-        localStorage.setItem('sst-home-hook-v1', assignedHook);
-      }
-    } catch {
-      assignedHook = 'renewals';
-    }
-    assignedHook = hooks.has(requestedHook) ? requestedHook : assignedHook;
+    const assignedHook = hooks.has(requestedHook) ? requestedHook : 'renewals';
     let activeHook;
-    const track = (event, detail) => {
-      (window.dataLayer ||= []).push({ event, assigned_hook: assignedHook, hero_hook: activeHook, ...detail });
-    };
     const trialLinks = [...document.querySelectorAll('[data-trial-cta]')];
     const pricingLinks = [...document.querySelectorAll('[data-pricing-cta]')];
     function showHook(name) {
@@ -347,23 +334,9 @@
     }
     showHook(assignedHook);
     options.hidden = false;
-    track('sst_hero_view');
     hookButtons.forEach(button => button.addEventListener('click', () => {
       showHook(button.dataset.hook);
-      track('sst_hero_switch');
     }));
-    trialLinks.forEach(link => link.addEventListener('click', () => {
-      track('sst_trial_click', { placement: link.dataset.plg || 'homepage' });
-    }));
-
-    // PLG click tracking (fires to console; wire to analytics of choice)
-    document.querySelectorAll('[data-plg]').forEach(el=>{
-      el.addEventListener('click',()=>{
-        const event={event:'plg_click',location:el.dataset.plg,timestamp:new Date().toISOString()};
-        console.log('[PLG]',event);
-        // Replace with: analytics.track('PLG Click', event); or gtag('event',...)
-      });
-    });
 
     const snapshotControls = document.querySelector('.snapshot-controls');
     const snapshotButtons = [...snapshotControls.querySelectorAll('button')];

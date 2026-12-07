@@ -1,7 +1,9 @@
 (() => {
   const measurementId = 'G-S1JFMW83CE';
-  const preferenceKey = '__Secure-sst-analytics-choice';
-  const cookieScope = '; Path=/; Domain=saasspendtrack.com; SameSite=Lax; Secure';
+  const preferenceKey = '__Host-sst-analytics-v2';
+  const cookieScope = '; Path=/; SameSite=Lax; Secure';
+  const previousCookieScope = cookieScope + '; Domain=saasspendtrack.com';
+  const lifetime = 15552000;
   const optedOutKey = 'ga-disable-' + measurementId;
   const adConsent = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
@@ -48,7 +50,10 @@
     tag('config', measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      cookie_domain: 'saasspendtrack.com',
+      cookie_domain: 'none',
+      cookie_expires: lifetime,
+      cookie_update: false,
+      allow_linker: false,
       ...context,
     });
     const script = document.createElement('script');
@@ -64,6 +69,7 @@
       const name = cookie.split('=')[0];
       if (/^_ga(?:_[a-z0-9]+)?$/i.test(name)) {
         document.cookie = name + '=; Max-Age=0' + cookieScope;
+        document.cookie = name + '=; Max-Age=0' + previousCookieScope;
       }
     }
   }
@@ -74,10 +80,10 @@
   banner.hidden = true;
   banner.innerHTML = `
     <div class="cookie-inner">
-      <p>Allow Google Analytics to measure website visits and campaign performance? <a href="/privacy">Privacy policy</a></p>
+      <p>Allow optional Google Analytics cookies for up to 180 days to measure website visits and campaigns? You can change your choice anytime. <a href="/privacy#cookies">Privacy policy</a></p>
       <div class="cookie-actions">
         <button type="button" class="btn btn-sm" data-choice="declined">Decline</button>
-        <button type="button" class="btn btn-sm btn-primary" data-choice="allowed">Allow</button>
+        <button type="button" class="btn btn-sm" data-choice="allowed">Allow</button>
       </div>
     </div>`;
   document.body.append(banner);
@@ -101,7 +107,7 @@
 
   banner.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => {
     const nextChoice = button.dataset.choice;
-    document.cookie = preferenceKey + '=' + nextChoice + '; Max-Age=15552000' + cookieScope;
+    document.cookie = preferenceKey + '=' + nextChoice + '; Max-Age=' + lifetime + cookieScope;
     show(false);
     preferences.focus();
     if (nextChoice === 'allowed') {
@@ -123,6 +129,13 @@
   window.addEventListener('pageshow', enforceCurrentChoice);
   document.addEventListener('visibilitychange', enforceCurrentChoice);
   const choice = readChoice();
-  if (choice === 'allowed') loadAnalytics();
+  if (choice === 'allowed') {
+    loadAnalytics();
+  } else {
+    stopAnalytics();
+    if (document.cookie.includes('__Secure-sst-analytics-choice=')) {
+      document.cookie = '__Secure-sst-analytics-choice=; Max-Age=0' + previousCookieScope;
+    }
+  }
   if (choice !== 'allowed' && choice !== 'declined') show(true);
 })();
