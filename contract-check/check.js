@@ -3,11 +3,17 @@ import { extractRenewalType, extractNoticeCandidates } from './clauses.js';
 const MAX_BYTES = 10 * 1024 * 1024;
 const MAX_PAGES = 40;
 const MAX_TEXT = 250000;
+const BRIEF_LIMIT = 3;
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
 const dateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 const sample = 'SaaS order form\nServices End Date: June 30, 2027\nThe agreement automatically renews unless either party gives at least 60 days prior written notice.';
 
 const form = document.querySelector('#contract-check-form');
+const labelInput = document.querySelector('#contract-label');
+const brief = document.querySelector('#renewal-brief');
+const briefTitle = document.querySelector('#brief-title');
+const briefList = document.querySelector('#brief-contracts');
+const briefEntries = [];
 const fileInput = document.querySelector('#contract-file');
 const textInput = document.querySelector('#contract-text');
 const status = document.querySelector('#check-status');
@@ -87,12 +93,12 @@ function render(text) {
   const notice = notices.length === 1 ? notices[0] : null;
   const deadline = renewalDate && notice && /^\d+ days? \(/.test(notice.value) &&
     renewal?.value === 'Auto-renew' && !/\bbusiness days?\b/i.test(text)
-    ? dateFormatter.format(renewalDate.value - notice.days * 86400000) : null;
+    ? renewalDate.value - notice.days * 86400000 : null;
   const fields = [
     ['Renewal type', renewal?.value || 'Could not identify'],
     ['Renewal or end date', renewalDate ? dateFormatter.format(renewalDate.value) : dates.length > 1 ? 'Multiple dates found' : 'Could not identify'],
     ['Notice period', notice?.value || (notices.length > 1 ? 'Multiple terms found' : 'Could not identify')],
-    ['Estimated notice date', deadline || 'Review the contract before relying on a date'],
+    ['Estimated notice date', deadline === null ? 'Review the contract before relying on a date' : dateFormatter.format(deadline)],
   ];
   const list = document.createElement('dl');
   for (const [key, value] of fields) {
@@ -112,7 +118,34 @@ function render(text) {
   }
   results.append(element('p', 'Check these terms against the signed agreement and any amendments.'));
 
-  const trackOneRenewal = deadline && text !== sample;
+  if (text !== sample) {
+    const addButton = element('button', 'Add to renewal brief');
+    addButton.type = 'button';
+    addButton.className = 'btn btn-dark-outline';
+    addButton.addEventListener('click', () => {
+      if (briefEntries.length === BRIEF_LIMIT) {
+        status.textContent = 'The brief holds three contracts. Remove an entry to add another.';
+        briefTitle.focus();
+        return;
+      }
+      const hasLabel = label => briefEntries.some(entry => entry.label.toLowerCase() === label.toLowerCase());
+      const label = labelInput.value.trim() || ['Contract 1', 'Contract 2', 'Contract 3'].find(name => !hasLabel(name));
+      if (hasLabel(label)) {
+        status.textContent = 'This label is already in the brief. Choose a different label or remove the earlier entry.';
+        labelInput.focus();
+        return;
+      }
+      briefEntries.push({ label, renewalDate: renewalDate?.value ?? null, deadline });
+      form.reset();
+      reset();
+      renderBrief();
+      status.textContent = 'Contract added to the brief.';
+      briefTitle.focus();
+    });
+    results.append(addButton);
+  }
+
+  const trackOneRenewal = deadline !== null && text !== sample;
   const trialLink = element('a', trackOneRenewal ? 'Track this renewal for free' : 'Track your renewals for free');
   trialLink.href = 'https://app.saasspendtrack.com/?mode=trial';
   trialLink.className = 'btn btn-primary';
@@ -121,6 +154,45 @@ function render(text) {
   results.hidden = false;
   results.focus();
 }
+
+function renderBrief() {
+  briefList.replaceChildren();
+  const sortedEntries = [...briefEntries].sort((left, right) =>
+    (left.deadline ?? Infinity) - (right.deadline ?? Infinity) || 0);
+  for (const entry of sortedEntries) {
+    const { label } = entry;
+    const row = element('li', '');
+    const renewalDate = entry.renewalDate === null ? 'Review needed' : dateFormatter.format(entry.renewalDate);
+    const noticeDate = entry.deadline === null ? 'Review needed' : dateFormatter.format(entry.deadline);
+    const remove = element('button', 'Remove');
+    remove.className = 'conversion-link';
+    remove.type = 'button';
+    remove.setAttribute('aria-label', `Remove ${label}`);
+    remove.addEventListener('click', () => {
+      briefEntries.splice(briefEntries.indexOf(entry), 1);
+      renderBrief();
+      if (brief.hidden) labelInput.focus();
+      else briefTitle.focus();
+    });
+    row.append(
+      element('h3', label),
+      element('p', `Renewal or end date: ${renewalDate}`),
+      element('p', `Estimated notice deadline: ${noticeDate}`),
+      remove,
+    );
+    briefList.append(row);
+  }
+  brief.hidden = briefEntries.length === 0;
+  document.querySelector('#check-another').hidden = briefEntries.length === BRIEF_LIMIT;
+}
+
+document.querySelector('#check-another').addEventListener('click', () => labelInput.focus());
+document.querySelector('#print-brief').addEventListener('click', () => window.print());
+document.querySelector('#clear-brief').addEventListener('click', () => {
+  briefEntries.length = 0;
+  renderBrief();
+  labelInput.focus();
+});
 
 function reset() {
   checkNumber++;
