@@ -20,13 +20,15 @@ function snippetAround(text, matchIndex, matchLen, radius = 90) {
 
 export function extractRenewalType(text) {
   const negative = [
-    /\b(shall|will|does)\s+not\s+(automatically\s+)?renew\b/i,
+    /\b(shall|will|does)\s+not\s+(automatically\s+)?renew(?:\s+automatically)?\b/i,
+    /\brenewal\s+(?:type|method)\s*[:–-]\s*manual\b/i,
     /\bno\s+auto(matic)?[-\s]?renewal\b/i,
     /\bauto(matic)?[-\s]?renew(?:al)?\s*(?:[:–-]\s*(?:no|off|disabled)|(?:does\s+not\s+apply|is\s+disabled))\b/i,
     /\brenewal\s+(only\s+)?upon\s+(mutual\s+)?(written\s+)?(consent|agreement)\b/i,
     /\brequires\s+(mutual\s+)?(written\s+)?(consent|agreement)\s+to\s+renew\b/i,
   ];
   const positive = [
+    /\brenewal\s+(?:type|method)\s*[:–-]\s*(?:automatic|auto[- ]renew(?:al)?)\b/i,
     /\bautomatically\s+renew(s|ed|al)?\b|\brenew(?:s|ed)?\s+automatically\b/i,
     /\bauto[-\s]?renew(s|ed)?\b/i,
     /\b(shall|will)\s+renew\s+for\s+(successive|additional)\b/i,
@@ -34,15 +36,21 @@ export function extractRenewalType(text) {
     /\bauto(matic)?[-\s]?renew(?:al)?\s*[:–-]\s*(?:yes|on|enabled)\b/i,
   ];
   const nm = findMatch(text, negative);
-  if (nm) return { value: 'Manual renewal', snippet: snippetAround(text, nm.index, nm[0].length) };
-  const pm = findMatch(text, positive);
-  if (pm) return { value: 'Auto-renew', snippet: snippetAround(text, pm.index, pm[0].length) };
+  const positiveText = nm ? negative.reduce((remaining, pattern) =>
+    remaining.replace(new RegExp(pattern.source, 'gi'), match => ' '.repeat(match.length)), text) : text;
+  const pm = findMatch(positiveText, positive);
+  const manualSnippet = nm && snippetAround(text, nm.index, nm[0].length);
+  const autoSnippet = pm && snippetAround(text, pm.index, pm[0].length);
+  if (nm && pm) return { value: 'Conflicting renewal terms', snippets: [manualSnippet, autoSnippet] };
+  if (nm) return { value: 'Manual renewal', snippets: [manualSnippet] };
+  if (pm) return { value: 'Auto-renew', snippets: [autoSnippet] };
   return null;
 }
 
 export function extractNoticeCandidates(text) {
   // Prefer parenthetical number: "sixty (60) days"
   const patterns = [
+    /\b(?:non[- ]renewal|renewal)\s+notice(?:\s+period)?\s*[:=–-]\s*(\d{1,3})\s*((?:(?:calendar|business)\s+)?days?|weeks?|months?)\b/i,
     /\((\d{1,3})\)\s*((?:(?:calendar|business)\s+)?days?|weeks?|months?)['’]?\s+(prior\s+|advance\s+)?(written\s+)?notice/i,
     /(?:at\s+least\s+|no\s+less\s+than\s+|minimum\s+of\s+|not\s+less\s+than\s+)?(\d{1,3})\s+((?:(?:calendar|business)\s+)?days?|weeks?|months?)['’]?\s+(prior\s+|advance\s+)?(written\s+)?notice/i,
     /(?:at\s+least\s+|no\s+less\s+than\s+)?(thirty|sixty|ninety|forty[-\s]five|one\s+hundred(?:\s+twenty)?)\s+((?:(?:calendar|business)\s+)?days?|weeks?|months?)['’]?\s+(prior\s+|advance\s+)?(written\s+)?notice/i,
@@ -87,7 +95,7 @@ export function extractRenewalDates(text) {
   const dates = new Map();
   const ambiguousDates = new Set();
   const months = 'january february march april may june july august september october november december'.split(' ');
-  const labels = /\b(?:renewal date|(?:(?:subscription|services?|order|term|contract) )?(?:end|expiration|expiry) date|(?:subscription|service|order) term end)\s*[:–—-]?\s*/gi;
+  const labels = /\b(?:renewal date|(?:(?:subscription|services?|order(?: form)?|term|contract) )?(?:end|expiration|expiry) date|(?:subscription|service|order) term end|(?:subscription|services?|order(?: form)?|term|contract) (?:end|ends on|expires on))\s*[:–—-]?\s*/gi;
   const datePattern = /^(?:(?<isoYear>\d{4})-(?<isoMonth>\d{2})-(?<isoDay>\d{2})|(?<first>\d{1,2})[/-](?<second>\d{1,2})[/-](?<numericYear>\d{4})|(?<monthFirst>[A-Za-z]{3,9})\.?\s+(?<daySecond>\d{1,2}),?\s+(?<yearLast>\d{4})|(?<dayFirst>\d{1,2})[ -]+(?<monthSecond>[A-Za-z]{3,9})\.?[ ,-]+(?<yearEnd>\d{4}))\b/;
   const normalized = text.replace(/[^\S\r\n]+/g, ' ');
   for (const label of normalized.matchAll(labels)) {

@@ -93,7 +93,7 @@ function render(text) {
   const excerpts = [
     ...dates.map(date => date.clause),
     ...ambiguousDates,
-    renewal?.snippet,
+    ...(renewal?.snippets ?? []),
     ...notices.map(candidate => candidate.snippet),
   ].filter(Boolean);
   if (excerpts.length) {
@@ -102,6 +102,9 @@ function render(text) {
   }
   if (ambiguousDates.length) {
     results.append(element('p', 'Paste the date with the month spelled out to resolve the date format.'));
+  }
+  if (deadline === null && /\bmaster\s+(?:subscription|services?|license)\s+agreement\b/i.test(text)) {
+    results.append(element('p', 'This document mentions a master agreement. Paste any missing renewal and notice clauses from that agreement or its amendments together with the order form’s end date.'));
   }
   results.append(element('p', 'Check these terms against the signed agreement and any amendments.'));
 
