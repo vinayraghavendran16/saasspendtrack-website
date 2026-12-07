@@ -54,12 +54,12 @@
 .renewal-brief li p { margin: 0 0 4px; }
 
 @media print {
-  .contract-check-page:has(.renewal-brief:not([hidden])) { min-height: 0; background: white; }
-  .contract-check-page:has(.renewal-brief:not([hidden])) > :not(main),
-  .contract-check-page:has(.renewal-brief:not([hidden])) main > :not(.renewal-brief),
+  .contract-check-page:not([data-print="review"]):has(.renewal-brief:not([hidden])) { min-height: 0; background: white; }
+  .contract-check-page:not([data-print="review"]):has(.renewal-brief:not([hidden])) > :not(main),
+  .contract-check-page:not([data-print="review"]):has(.renewal-brief:not([hidden])) main > :not(.renewal-brief),
   .renewal-brief button,
   .renewal-brief .conversion-actions { display: none; }
-  .contract-check-page:has(.renewal-brief:not([hidden])) main { width: auto; padding: 0; }
+  .contract-check-page:not([data-print="review"]):has(.renewal-brief:not([hidden])) main { width: auto; padding: 0; }
   .renewal-brief { margin: 0; padding: 0; border: 0; box-shadow: none; }
   .renewal-brief li { break-inside: avoid; }
 }

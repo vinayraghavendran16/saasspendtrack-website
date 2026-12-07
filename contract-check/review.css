@@ -1,0 +1,48 @@
+.review-paste { margin-block: 14px; }
+.review-paste summary { cursor: pointer; color: #0e6840; }
+.review-workspace { margin-top: 36px; }
+.review-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; }
+.review-toolbar p, .review-toolbar .btn { margin: 0; }
+.review-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; margin-top: 16px; align-items: start; }
+.review-source { position: sticky; top: 16px; }
+.review-source [aria-pressed="true"] { text-decoration-thickness: 2px; }
+.review-source-pages { max-height: min(64vh, 740px); overflow: auto; margin-top: 8px; }
+.review-source-pages h3 { font-size: .9rem; margin: 0 0 6px; }
+.review-page { padding: 12px; background: #f6f9f5; border: 1px solid #d7e5db; border-radius: 8px; margin-bottom: 8px; }
+.review-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.55 system-ui, sans-serif; margin: 0; }
+.review-agreement { padding-bottom: 14px; }
+.review-agreement input[type="checkbox"] { width: auto; margin-inline-end: 6px; }
+.review-agreement select { font: inherit; max-width: 100%; padding: 8px; margin: 0 10px 8px 0; }
+.review-agreement label[hidden], .review-evidence [hidden] { display: none; }
+.review-clause { border-top: 1px solid #d7e5db; padding: 9px 0; scroll-margin-top: 12px; }
+.review-clause summary { cursor: pointer; font-weight: 700; display: list-item; }
+.review-clause summary span { font-size: .82rem; color: #496458; font-weight: 500; padding-inline-start: .55rem; }
+.review-evidence { margin: 8px 0; }
+.review-evidence blockquote { margin: 3px 0 0; padding-left: 10px; border-left: 2px solid #81ad94; }
+.review-evidence button { font-size: .86rem; }
+.review-issues { color: #734a18; }
+.review-source-pages :focus-visible { outline-offset: -3px; }
+
+@media (max-width: 850px) {
+  .review-columns { grid-template-columns: minmax(0, 1fr); }
+  .review-source { position: static; }
+  .review-source-pages { max-height: 45vh; }
+}
+@media print {
+  .contract-check-page[data-print="review"] > :not(main),
+  .contract-check-page[data-print="review"] main > :not(.review-workspace),
+  .contract-check-page[data-print="review"] .review-source,
+  .contract-check-page[data-print="review"] .review-agreement,
+  .contract-check-page[data-print="review"] .review-workspace .conversion-actions { display: none !important; }
+  .contract-check-page[data-print="review"] main,
+  .contract-check-page[data-print="review"] .review-columns { display: block; width: auto; margin: 0; padding: 0; }
+  .contract-check-page[data-print="review"] .review-workspace { display: block; margin: 0; }
+  .contract-check-page[data-print="review"] .review-workspace .conversion-card { box-shadow: none; padding: 0; border: 0; }
+  .contract-check-page[data-print="review"] .review-evidence { break-inside: avoid; }
+}
+
+.contract-check-page .site-brand { color: #122b22; }
+.contract-check-page .btn-dark-outline { color: #122b22; border-color: #719789; background: white; }
+.contract-check-page .btn-dark-outline:hover { background: #edf6ef; border-color: #0e6840; }
+.review-toolbar h2 { scroll-margin-top: 92px; }
+#page-canvas canvas { display: block; max-width: 100%; height: auto; }
