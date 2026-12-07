@@ -1,4 +1,4 @@
-import { extractRenewalType, extractNoticeCandidates } from './clauses.js';
+import { extractRenewalType, extractNoticeCandidates, extractRenewalDates } from './clauses.js';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const MAX_PAGES = 40;
@@ -24,24 +24,6 @@ let checkNumber = 0;
 let pdfTask;
 
 for (const link of document.querySelectorAll('[data-trial-cta]')) updateCampaignLink(link);
-
-function parseRenewalDates(text) {
-  const dates = new Map();
-  const months = 'january february march april may june july august september october november december'.split(' ');
-  const expression = /\b(?:renewal date|(?:services? |term |contract )?end date|expiration date|expiry date)\s*[:–—-]?\s*(?:(\d{4})-(\d{2})-(\d{2})|([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})|(\d{1,2})\s+([A-Za-z]{3,9})\.?[,]?\s+(\d{4}))\b/gi;
-  for (const match of text.matchAll(expression)) {
-    const year = Number(match[1] || match[6] || match[9]);
-    const day = Number(match[3] || match[5] || match[7]);
-    const word = (match[4] || match[8] || '').toLowerCase();
-    const month = match[2] ? Number(match[2]) - 1 :
-      months.findIndex(name => name === word || name.slice(0, 3) === word);
-    const date = new Date(Date.UTC(year, month, day));
-    if (date.getUTCFullYear() === year && date.getUTCMonth() === month && date.getUTCDate() === day) {
-      dates.set(date.valueOf(), match[0].replace(/\s+/g, ' '));
-    }
-  }
-  return [...dates].map(([value, clause]) => ({ value, clause }));
-}
 
 async function readDocument(file, run) {
   if (file.size > MAX_BYTES) throw new Error('Choose a file under 10 MB or paste the relevant clauses.');
@@ -88,15 +70,16 @@ function element(tag, text) {
 function render(text) {
   const renewal = extractRenewalType(text);
   const notices = extractNoticeCandidates(text);
-  const dates = parseRenewalDates(text);
-  const renewalDate = dates.length === 1 ? dates[0] : null;
+  const { dates, ambiguousDates } = extractRenewalDates(text);
+  if (!renewal && !notices.length && !dates.length && !ambiguousDates.length) return false;
+  const renewalDate = dates.length === 1 && !ambiguousDates.length ? dates[0] : null;
   const notice = notices.length === 1 ? notices[0] : null;
-  const deadline = renewalDate && notice && /^\d+ days? \(/.test(notice.value) &&
+  const deadline = renewalDate && notice?.calendarDays && notice.renewalRelated &&
     renewal?.value === 'Auto-renew' && !/\bbusiness days?\b/i.test(text)
     ? renewalDate.value - notice.days * 86400000 : null;
   const fields = [
     ['Renewal type', renewal?.value || 'Could not identify'],
-    ['Renewal or end date', renewalDate ? dateFormatter.format(renewalDate.value) : dates.length > 1 ? 'Multiple dates found' : 'Could not identify'],
+    ['Renewal or end date', renewalDate ? dateFormatter.format(renewalDate.value) : ambiguousDates.length ? 'Ambiguous numeric date' : dates.length > 1 ? 'Multiple dates found' : 'Could not identify'],
     ['Notice period', notice?.value || (notices.length > 1 ? 'Multiple terms found' : 'Could not identify')],
     ['Estimated notice date', deadline === null ? 'Review the contract before relying on a date' : dateFormatter.format(deadline)],
   ];
@@ -109,12 +92,16 @@ function render(text) {
   results.replaceChildren(element('h3', 'Your contract check'), list);
   const excerpts = [
     ...dates.map(date => date.clause),
+    ...ambiguousDates,
     renewal?.snippet,
     ...notices.map(candidate => candidate.snippet),
   ].filter(Boolean);
   if (excerpts.length) {
     results.append(element('h4', 'Source text'));
     for (const excerpt of new Set(excerpts)) results.append(element('blockquote', excerpt));
+  }
+  if (ambiguousDates.length) {
+    results.append(element('p', 'Paste the date with the month spelled out to resolve the date format.'));
   }
   results.append(element('p', 'Check these terms against the signed agreement and any amendments.'));
 
@@ -153,6 +140,7 @@ function render(text) {
   results.append(trialLink, element('p', 'Add your contract in the workspace to save its details.'));
   results.hidden = false;
   results.focus();
+  return true;
 }
 
 function renderBrief() {
@@ -217,8 +205,12 @@ form.addEventListener('submit', async event => {
     if (run !== checkNumber) return;
     if (!text.trim()) throw new Error('Choose a contract or paste its renewal clauses first.');
     if (text.length > MAX_TEXT) throw new Error('Paste fewer than 250,000 characters.');
-    render(text);
-    status.textContent = 'Contract check complete.';
+    if (render(text)) {
+      status.textContent = 'Contract check complete.';
+    } else {
+      status.textContent = 'No renewal terms found in the readable text. Paste the renewal clause or look for it in the agreement referenced by the order form.';
+      textInput.focus();
+    }
   } catch (error) {
     if (run === checkNumber) {
       status.textContent = error.name === 'PasswordException'
