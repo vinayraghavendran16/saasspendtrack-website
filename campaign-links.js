@@ -18,7 +18,8 @@ function updateCampaignLink(link, attribution = {}) {
 // Preserve inbound tags between the public pages in the trial and demo paths.
 (() => {
   const current = new URL(location.href);
-  const routes = new Set(['/get-started/', '/pricing/', '/contract-check/', '/book-demo/', '/demo/', '/renewal-review/']);
+  const routes = new Set(['/get-started/', '/pricing/', '/contract-check/', '/book-demo/', '/demo/', '/renewal-review/',
+    '/saas-renewal-tracking/', '/tools/saas-renewal-tracker-template/']);
   const tags = websiteCampaignKeys.flatMap(key => {
     const value = current.searchParams.get(key);
     return value && isWebsiteCampaignValue(value) ? [[key, value]] : [];
@@ -27,8 +28,11 @@ function updateCampaignLink(link, attribution = {}) {
 
   for (const link of document.querySelectorAll('a[href]')) {
     const destination = new URL(link.href);
-    if (destination.origin !== current.origin || !routes.has(destination.pathname) ||
-        destination.pathname === current.pathname) continue;
+    const funnelLink = destination.origin === current.origin && routes.has(destination.pathname) &&
+      destination.pathname !== current.pathname;
+    const trialLink = destination.origin === 'https://app.saasspendtrack.com' &&
+      destination.pathname === '/' && link.hasAttribute('data-trial-cta');
+    if (!funnelLink && !trialLink) continue;
     for (const [key, value] of tags) {
       if (!destination.searchParams.has(key)) destination.searchParams.set(key, value);
     }
