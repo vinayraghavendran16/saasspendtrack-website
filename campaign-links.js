@@ -1,9 +1,11 @@
 /* Keep campaign context when a visitor goes from the site to the app. */
+const websiteCampaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
+const isWebsiteCampaignValue = value => /^[a-z0-9_-][a-z0-9._-]{0,79}$/i.test(value);
 function updateCampaignLink(link, attribution = {}) {
   const current = new URL(window.location.href);
   const destination = new URL(link.href);
   for (const [key, value] of current.searchParams) {
-    if (/^utm_[a-z_]+$/.test(key) || key === 'hero_hook' || key === 'hero_assignment') {
+    if (websiteCampaignKeys.includes(key) && isWebsiteCampaignValue(value)) {
       destination.searchParams.set(key, value);
     }
   }
@@ -17,10 +19,9 @@ function updateCampaignLink(link, attribution = {}) {
 (() => {
   const current = new URL(location.href);
   const routes = new Set(['/get-started/', '/pricing/', '/contract-check/', '/book-demo/', '/demo/', '/renewal-review/']);
-  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
-  const tags = keys.flatMap(key => {
+  const tags = websiteCampaignKeys.flatMap(key => {
     const value = current.searchParams.get(key);
-    return value && /^[a-z0-9_-][a-z0-9._-]{0,79}$/i.test(value) ? [[key, value]] : [];
+    return value && isWebsiteCampaignValue(value) ? [[key, value]] : [];
   });
   if (!tags.length) return;
 
