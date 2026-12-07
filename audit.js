@@ -183,7 +183,6 @@ const PAGE_CHECK = `
       page.on('pageerror', err => pageErrors.push(err.message.slice(0, 200)));
       // Third-party scripts we don't control (and that work in real browsers)
       const IGNORE_HOSTS = [
-        'ddwl4m2hdecbv.cloudfront.net',  // RB2B visitor ID — blocked by headless ORB
         'www.googletagmanager.com', 'www.google-analytics.com',
       ];
       const skipReq = (url) => IGNORE_HOSTS.some(h => url.includes(h));
