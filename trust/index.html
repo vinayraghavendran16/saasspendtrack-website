@@ -43,7 +43,7 @@
         </div>
         <figcaption>
           <p>The public website links into the workspace app. Cloudflare Pages serves the app, and Pages Functions enforce session, membership, and role checks before reading or writing workspace records in D1. Revision checks protect newer saves.</p>
-          <p>The configured email provider delivers one-time links. Contract text extraction can run in the browser. Optional Anthropic requests require workspace authorization. The recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
+          <p>The configured email provider delivers one-time links. Supported contracts uploaded from Subscriptions are stored in private object storage and processed by background jobs. The recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
           <a href="/trust/architecture.svg">Open full-size diagram</a>
         </figcaption>
       </figure>
@@ -56,7 +56,7 @@
           <tbody>
           <tr><th scope="row">Sign-in and account access</th><td>D1 holds email addresses, account and membership records, invitations, trial and entitlement status, and records for expiring sign-in links and sessions. Transactional email sends the recipient address and relevant message content to the selected email provider.</td></tr>
           <tr><th scope="row">Workspace records</th><td>Saved subscriptions, vendor and contract fields, invoices, renewals, settings, and imported rows are part of the workspace record in D1. Saved notes and free-text fields can contain confidential information supplied by your team.</td></tr>
-          <tr><th scope="row">Contracts and files</th><td>The local extraction path processes contract text in the browser. Saving extracted fields syncs them to D1. The browser can load PDF and OCR libraries from a content delivery network for local processing. If you choose server AI extraction, the submitted text or PDF goes to Anthropic through Cloudflare. The extraction handler returns structured results and does not write the submitted PDF to D1.</td></tr>
+          <tr><th scope="row">Contracts and files</th><td>Supported contract originals uploaded from Subscriptions are stored in private Cloudflare R2. Background extraction and OCR process these uploads. Saved drafts and review results are associated with the workspace, and access to originals is checked against workspace permissions. Older files may require recovery from the device that originally held them.</td></tr>
           <tr><th scope="row">Team Directory</th><td>The CSV importer reads a coded employee template or department headcounts in the browser. Saved records can include an employee code, department, role band, cost centre, region, and start month. These records sync to D1. Use pseudonymous codes and omit direct identifiers. Team Directory entries do not grant app access.</td></tr>
           <tr><th scope="row">Browser storage and downloads</th><td>Preferences, app shell assets, and unsynced recovery drafts can remain in the browser. Workspace JSON and invoice CSV downloads are copies on your device. Handle downloaded copies under your own retention policy.</td></tr>
           <tr><th scope="row">Operational records</th><td>D1 supports account activity, sign-in throttling, trial delivery records and scoped audit events. AI egress records are described in <a href="#ai">AI processing</a>. Transactional mail health diagnostics record provider and outcome.</td></tr>
@@ -74,17 +74,7 @@
       </div>
     </section>
     <section id="ai" aria-labelledby="ai-title">
-      <div class="section-title"><h2 id="ai-title">AI processing</h2><p>Ask Track can answer supported questions locally from workspace data. Server-side AI is disabled in production. Production contract review uses browser extraction. The table describes data flows for deployments where server AI is available and the workspace owner has authorized it.</p></div>
-      <div class="table-scroll" role="region" aria-label="AI feature data flows" tabindex="0">
-        <table class="trust-table" aria-label="AI feature data flows">
-          <thead><tr><th scope="col">Feature</th><th scope="col">What can be sent to Anthropic</th></tr></thead>
-          <tbody>
-          <tr><th scope="row">Ask AI in Ask Track</th><td>Your question and a computed snapshot of vendor names, categories, teams, spend, currency, seat counts, renewal dates, selected contract terms, and invoice totals and counts. The standard snapshot excludes raw contract files and Team Directory rows. Information typed into the question is sent as part of the question.</td></tr>
-          <tr><th scope="row">AI contract extraction</th><td>The contract text or PDF you submit. The model returns extracted fields for review before you save them. Use local extraction or enter terms manually when you need to keep the submitted document out of the AI path.</td></tr>
-          <tr><th scope="row">Generated demo presets</th><td>The company website and region details you supply. The optional flow uses public website information to generate a sample workspace.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="section-title"><h2 id="ai-title">AI processing</h2><p>Ask Track can answer supported questions locally from workspace data. Server-side AI is disabled in production. Contract uploads through Subscriptions use background extraction and OCR. Raw PDF attachments to the AI extraction endpoint are unsupported.</p></div>
       <div class="detail-block">
         <h3>Consent, policy lock and audits</h3>
         <p>Server AI requires an authenticated, entitled workspace user, current workspace-level consent and a configured provider. Only the workspace owner can enable or lock AI. Owners and admins can revoke consent. A locked workspace or platform-wide disable setting blocks provider calls.</p>
@@ -117,7 +107,7 @@
         <article><h3>Identity and access</h3><p>Users sign in with a single-use email link. Workspace membership and roles scope access to shared records. Platform administration has a separate access check.</p><details><summary>Verification evidence</summary><p>Production signup and private founder access passed. Isolated preview checks covered rejection of a consumed link and invalidation of an old session after sign-out.</p></details></article>
         <article><h3>Workspace isolation</h3><p>Backend authorization scopes reads and writes to the signed-in workspace. Revision checks protect newer records from stale saves.</p><details><summary>Verification evidence</summary><p>In the isolated preview, two synthetic accounts saw separate records. Writing from one workspace preserved the other workspace’s record and revision.</p></details></article>
         <article><h3>Backup and recovery</h3><p>The release included an encrypted export and a restore rehearsal in an isolated database.</p><details><summary>Verification evidence</summary><p>The rehearsal checked record preservation, database integrity, and foreign keys. The rollback build advanced the workspace revision on a successful save.</p></details></article>
-        <article><h3>Contract processing</h3><p>The contract text extractor can run in your browser. Server-side extraction is subject to workspace consent when enabled.</p><details><summary>Verification evidence</summary><p>A signed-in synthetic workflow extracted contract terms locally and displayed the resulting notice deadline after reload.</p></details></article>
+        <article><h3>Contract processing</h3><p>Contract uploads through Subscriptions use background processing and private storage.</p><details><summary>Verification evidence</summary><p>A synthetic production upload completed in the background. After signing in again, the saved review reopened with the original PDF and page evidence.</p></details></article>
       </div>
     </section>
     <section id="integrations" aria-labelledby="integrations-title">
@@ -126,7 +116,7 @@
         <table class="trust-table" aria-label="Integration data flows">
           <thead><tr><th scope="col">Method</th><th scope="col">Where data goes</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Manual entry, CSV and exports</th><td>CSV files are parsed in the browser. Rows you accept and save sync to D1. Use this path when you want to review fields before saving.</td></tr>
+          <tr><th scope="row">Manual entry, CSV and exports</th><td>Review staged CSV rows and their mapping before committing the import. Supported workspace exports use saved records.</td></tr>
           <tr><th scope="row">Google Sheets import</th><td>Cloudflare fetches CSV from Google for a sheet your link can access and returns rows for review. This uses a publicly shared link. Use local CSV import for a private sheet.</td></tr>
           <tr><th scope="row">Direct API pulls, where available</th><td>A user-initiated pull sends the supplied API credential and request details through Cloudflare to the selected provider over HTTPS. The generic pull handler fetches and returns rows for review. Imported rows become workspace records when saved. A template does not imply a verified production OAuth integration or background sync.</td></tr>
           <tr><th scope="row">Identity and directory integrations</th><td>Connector listings and the integration roadmap describe available import paths and future integrations. Team Directory imports do not provision sign-in accounts. Contact us to verify a provider and its scope before connecting.</td></tr>
@@ -140,10 +130,10 @@
         <table class="trust-table" aria-label="Providers and processing">
           <thead><tr><th scope="col">Provider</th><th scope="col">Scope and data</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Cloudflare</th><td>Hosting, app request processing, and D1 storage. Receives app traffic, workspace records and operational data according to the workflow.</td></tr>
+          <tr><th scope="row">Cloudflare</th><td>Hosting, app request processing, D1 workspace storage, and private R2 storage for contract originals. Receives app traffic, workspace records and operational data according to the workflow.</td></tr>
           <tr><th scope="row">Zoho ZeptoMail</th><td>Configured production provider for transactional email, including sign-in links, invitations, and enabled lifecycle messages. Receives recipient address and message content, including the link when applicable.</td></tr>
           <tr><th scope="row">Resend</th><td>Supported alternate for transactional email. Production uses ZeptoMail. Resend is used only if explicitly selected. Receives the same types of email delivery data when selected. The app does not automatically send a failed message to both providers.</td></tr>
-          <tr><th scope="row">Anthropic</th><td>Optional AI provider. Receives only the data submitted for enabled <a href="#ai">AI workflows</a> through the workspace consent gate.</td></tr>
+          <tr><th scope="row">Anthropic</th><td>Optional AI provider. Server-side AI is currently disabled in production.</td></tr>
           <tr><th scope="row">Frankfurter</th><td>Where currency-code lookups are requested, the browser sends currency codes without workspace amounts or vendor records. Saved workspace totals use the workspace currency.</td></tr>
           <tr><th scope="row">RB2B / Retention.com</th><td>Optional public website visitor identification. The site loads it after an affirmative choice in Cookie settings. The <a href="/privacy">Privacy Policy</a> describes website tracking and how to opt out.</td></tr>
           <tr><th scope="row">Customer-selected services</th><td>Google Sheets and configured external APIs receive requests when a user starts the corresponding import. Their processing terms apply to that service.</td></tr>
@@ -166,7 +156,7 @@
       </div>
     </section>
     <section id="documents" aria-labelledby="documents-title">
-      <div class="section-title"><h2 id="documents-title">Security documents</h2><p>Download all six public security PDFs and the architecture diagram in one ZIP, or choose individual PDFs below. <a href="#contact">Send a custom questionnaire</a> when your review needs a specific response.</p></div>
+      <div class="section-title"><h2 id="documents-title">Security documents</h2><p>Download the public security documents from the earlier release review. For current contract storage and processing, see <a href="#data">Data handling</a> and the <a href="#architecture">live architecture summary</a>. <a href="#contact">Send a custom questionnaire</a> when your review needs a specific response.</p></div>
       <p><a class="button" href="/trust/documents/saas-spend-track-trust-center.zip" download>Download Trust Center package (.zip)</a></p>
       <div class="rows documents">
         <article><div><h3>Platform architecture</h3><p>Hosting boundaries, identity flow, data storage, and recovery.</p></div><a href="/trust/documents/platform-architecture.pdf" download>Download PDF<span class="sr-only"> — Platform architecture</span></a></article>

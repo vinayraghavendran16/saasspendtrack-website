@@ -1,7 +1,22 @@
 {
-  "verifiedAppCommit": "b047feead2ca85e10953b73349874236522153dc",
-  "verifiedOn": "2026-12-03",
+  "verifiedAppCommit": "2a0871448fcde19b260110edf4f7ec29402165d9",
+  "verifiedOn": "2026-12-04",
   "releases": [
+    {
+      "title": "Review contracts with their original source",
+      "items": [
+        "Upload a supported contract from Subscriptions. The workspace processes it in the background and stores the original privately.",
+        "Open Contract Review to check extracted values against the original page. Save an edit and reopen the review with the original evidence after signing in again.",
+        "Review extracted pricing and terms against the signed agreement before making a renewal decision."
+      ]
+    },
+    {
+      "title": "Resume imports and export saved records",
+      "items": [
+        "Resume a staged CSV import after signing in again, with its saved column mapping.",
+        "Export committed workspace records. Pending edits are excluded from exports."
+      ]
+    },
     {
       "title": "Start with Growth and continue on Free",
       "items": [
@@ -20,9 +35,8 @@
     {
       "title": "Review pricing extracted from contract PDFs",
       "items": [
-        "Read supported pricing tables in your browser and review the line items and source totals before confirming spend.",
-        "Review full-term value and average annual cost when the source totals, term and line items reconcile. Unresolved pricing stays pending review.",
-        "Uploaded documents that cannot be verified as contracts are skipped instead of creating subscription drafts."
+        "Read supported pricing tables and review the line items and source totals before confirming spend.",
+        "Review full-term value and average annual cost when the source totals, term and line items reconcile. Unresolved pricing stays pending review."
       ]
     },
     {
@@ -41,5 +55,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "959648f1-5bc7-44cc-baae-113af805dece"
+  "verifiedAppDeployment": "0ef2e132-e3ff-4569-b834-92ed8306f394"
 }
