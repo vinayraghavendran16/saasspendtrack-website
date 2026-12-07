@@ -21,6 +21,7 @@ function snippetAround(text, matchIndex, matchLen, radius = 90) {
 export function extractRenewalType(text) {
   const negative = [
     /\b(shall|will|does)\s+not\s+(automatically\s+)?renew\b/i,
+    /\brenewal\s+(?:type|method)\s*[:–-]\s*manual\b/i,
     /\bno\s+auto(matic)?[-\s]?renewal\b/i,
     /\bauto(matic)?[-\s]?renew(?:al)?\s*(?:[:–-]\s*(?:no|off|disabled)|(?:does\s+not\s+apply|is\s+disabled))\b/i,
     /\brenewal\s+(only\s+)?upon\s+(mutual\s+)?(written\s+)?(consent|agreement)\b/i,
@@ -28,21 +29,30 @@ export function extractRenewalType(text) {
   ];
   const positive = [
     /\bautomatically\s+renew(s|ed|al)?\b/i,
+    /\brenewal\s+(?:type|method)\s*[:–-]\s*(?:automatic|auto[- ]renew(?:al)?)\b/i,
     /\bauto[-\s]?renew(s|ed)?\b/i,
     /\b(shall|will)\s+renew\s+for\s+(successive|additional)\b/i,
     /\b(?:is|shall be|becomes)\s+(?:an?\s+)?evergreen\b/i,
     /\bauto(matic)?[-\s]?renew(?:al)?\s*[:–-]\s*(?:yes|on|enabled)\b/i,
   ];
   const nm = findMatch(text, negative);
-  if (nm) return { value: 'Manual renewal', snippet: snippetAround(text, nm.index, nm[0].length) };
-  const pm = findMatch(text, positive);
-  if (pm) return { value: 'Auto-renew', snippet: snippetAround(text, pm.index, pm[0].length) };
+  const positiveText = nm ? negative.reduce((remaining, pattern) =>
+    remaining.replace(new RegExp(pattern.source, 'gi'), match => ' '.repeat(match.length)), text) : text;
+  const pm = findMatch(positiveText, positive);
+  const manualSnippet = nm && snippetAround(text, nm.index, nm[0].length);
+  const autoSnippet = pm && snippetAround(text, pm.index, pm[0].length);
+  if (nm && pm) return { value: 'Conflicting renewal terms', snippets: [manualSnippet, autoSnippet] };
+  if (nm) return { value: 'Manual renewal', snippets: [manualSnippet] };
+  if (pm) return { value: 'Auto-renew', snippets: [autoSnippet] };
   return null;
 }
 
 export function extractNoticeCandidates(text) {
   // Prefer parenthetical number: "sixty (60) days"
   const patterns = [
+    /\b(?:non[- ]renewal|renewal|cancellation)\s+notice(?:\s+period)?\s*[:=–-]\s*(\d{1,3})\s*(?:calendar\s+)?(day|week|month)s?\b/i,
+    /\bnotice\s+of\s+non[- ]renewal\b[^.;]{0,100}?\b(\d{1,3})\s+(?:calendar\s+)?(day|week|month)s?\s+(?:prior\s+to|before)\b/i,
+    /\b(\d{1,3})\s+calendar\s+(day)s?['’]?\s+(?:prior\s+|advance\s+)?(?:written\s+)?notice\b/i,
     /\((\d{1,3})\)\s*(day|week|month)s?['’]?\s+(prior\s+|advance\s+)?(written\s+)?notice/i,
     /(?:at\s+least\s+|no\s+less\s+than\s+|minimum\s+of\s+|not\s+less\s+than\s+)?(\d{1,3})\s+(day|week|month)s?['’]?\s+(prior\s+|advance\s+)?(written\s+)?notice/i,
     /(?:at\s+least\s+|no\s+less\s+than\s+)?(thirty|sixty|ninety|forty[-\s]five|one\s+hundred(?:\s+twenty)?)\s+(day|week|month)s?['’]?\s+(prior\s+|advance\s+)?(written\s+)?notice/i,
@@ -64,7 +74,8 @@ export function extractNoticeCandidates(text) {
       if (!count) continue;
       const unit = match[2].toLowerCase();
       const days = count * (unit === 'day' ? 1 : unit === 'week' ? 7 : 30);
-      if (!candidates.has(days)) candidates.set(days, {
+      const key = `${count}:${unit}`;
+      if (!candidates.has(key)) candidates.set(key, {
         value: `${count} ${unit}${count === 1 ? '' : 's'} (~${days} days)`,
         days,
         snippet: snippetAround(text, match.index, match[0].length),
