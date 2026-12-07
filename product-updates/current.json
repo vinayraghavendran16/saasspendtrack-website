@@ -1,12 +1,26 @@
 {
-  "verifiedAppCommit": "2a0871448fcde19b260110edf4f7ec29402165d9",
-  "verifiedOn": "2026-12-04",
+  "verifiedAppCommit": "d8b783622dfa7a595f89eaf997472e04aac6dd00",
+  "verifiedOn": "2026-12-07",
   "releases": [
+    {
+      "title": "Go from upload to Contract Review in one step",
+      "items": [
+        "Choose Upload contract from Subscriptions to pick a file directly. Cancelling keeps you on Subscriptions.",
+        "Follow the upload and processing status. Contract Review opens automatically when the file is ready, including when some fields still need review.",
+        "Check extracted values against the original source, then save your edits. If you leave the upload flow, you can open the review later from the uploads list."
+      ]
+    },
+    {
+      "title": "Watch the product walkthrough from sign-in",
+      "items": [
+        "Play the 25-second walkthrough on the sign-in screen to see how renewal notice dates and contract review fit together."
+      ]
+    },
     {
       "title": "Review contracts with their original source",
       "items": [
         "Upload a supported contract from Subscriptions. The workspace processes it in the background and stores the original privately.",
-        "Open Contract Review to check extracted values against the original page. Save an edit and reopen the review with the original evidence after signing in again.",
+        "Use Contract Review to check extracted values against the original page. Save an edit and reopen the review with the original evidence after signing in again.",
         "Review extracted pricing and terms against the signed agreement before making a renewal decision."
       ]
     },
@@ -55,5 +69,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "0ef2e132-e3ff-4569-b834-92ed8306f394"
+  "verifiedAppDeployment": "a9ed9017-873b-45ab-8e5d-c5fcab83d930"
 }
