@@ -8,6 +8,7 @@
   const optedOutKey = 'ga-disable-' + measurementId;
   const adConsent = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
+  const localOnly = document.currentScript?.dataset.analytics === 'first-party';
   let providerLoaded = false;
 
   function readCookie(key) {
@@ -93,6 +94,7 @@
     // The Google tag can inspect the browser URL itself, so block loading on any unsafe URL.
     if (!context) return;
     captureCampaign(context);
+    if (localOnly) return;
     providerLoaded = true;
     window[optedOutKey] = false;
     const queue = window.sstAnalyticsLayer ||= [];
@@ -128,9 +130,12 @@
   banner.id = 'cookie-banner';
   banner.setAttribute('aria-label', 'Website analytics preferences');
   banner.hidden = true;
+  const explanation = localOnly
+    ? 'Allow signup attribution and Google Analytics on marketing pages? This contract check stays in your browser.'
+    : 'Allow Google Analytics to measure visits and understand which campaigns lead to signups?';
   banner.innerHTML = `
     <div class="cookie-inner">
-      <p>Allow Google Analytics to measure website visits and campaign performance? <a href="/privacy">Privacy policy</a></p>
+      <p>${explanation} <a href="/privacy">Privacy policy</a></p>
       <div class="cookie-actions">
         <button type="button" class="btn btn-sm" data-choice="declined">Decline</button>
         <button type="button" class="btn btn-sm btn-primary" data-choice="allowed">Allow</button>
