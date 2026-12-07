@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/conversion.css">
   <script src="/site-ui.js" defer></script>
   <script src="/visitor-privacy.js" defer></script>
+  <script src="/book-demo/booking.js" defer></script>
 </head>
 <body class="conversion-page booking-page">
 <a class="site-skip" href="#main-content">Skip to content</a>
@@ -56,8 +57,9 @@
   <section class="conversion-card" aria-labelledby="request-title">
     <h2 id="request-title">Book a 30-minute demo</h2>
     <p>Choose a time that works for you to meet with Vinay.</p>
-    <iframe class="booking-calendar" title="Schedule a 30-minute demo with Vinay" src="https://calendly.com/vinay-saasspendtrack/30min?embed_domain=saasspendtrack.com&amp;embed_type=Inline"></iframe>
-    <p class="conversion-detail">Calendar unavailable? <a class="btn btn-sm btn-primary" href="https://calendly.com/vinay-saasspendtrack/30min">Open Calendly</a></p>
+    <div id="booking-widget" class="booking-calendar" hidden></div>
+    <noscript><iframe class="booking-calendar" title="Schedule a 30-minute demo with Vinay" src="https://calendly.com/vinay-saasspendtrack/30min?embed_domain=saasspendtrack.com&amp;embed_type=Inline"></iframe></noscript>
+    <p class="conversion-detail">Calendar unavailable? <a id="booking-link" class="btn btn-sm btn-primary" href="https://calendly.com/vinay-saasspendtrack/30min">Open Calendly</a></p>
     <p class="conversion-detail">You can also <a href="mailto:vinay@saasspendtrack.com?subject=SaaS%20Spend%20Track%20demo">email Vinay directly</a>.</p>
     <hr>
     <p><a href="/contract-check/">Check one contract on your own</a></p>
