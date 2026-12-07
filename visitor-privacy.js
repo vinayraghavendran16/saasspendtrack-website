@@ -48,11 +48,9 @@
     tag('config', measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      send_page_view: false,
       cookie_domain: 'saasspendtrack.com',
       ...context,
     });
-    tag('event', 'page_view', context);
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
