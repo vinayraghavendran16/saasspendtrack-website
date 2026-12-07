@@ -11,26 +11,33 @@
     return document.cookie.split('; ').find(cookie => cookie.startsWith(preferenceKey + '='))?.split('=')[1];
   }
 
-  function pageLocation() {
-    const current = new URL(location.href);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const page = new URL(canonical?.href || '/', current.origin);
-    const safe = new URL(page.pathname, current.origin);
-    for (const key of campaignKeys) {
-      const value = current.searchParams.get(key);
-      if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) safe.searchParams.set(key, value);
-    }
-    return safe.href;
+  function hasSafeTrackingUrl(url) {
+    if (url.hash) return false;
+    return [...url.searchParams].every(([key, value]) =>
+      campaignKeys.includes(key) && /^[a-z0-9_-][a-z0-9._-]{0,79}$/i.test(value));
   }
 
-  function referrerOrigin() {
-    if (!document.referrer) return '';
-    const referrer = new URL(document.referrer);
-    return /^https?:$/.test(referrer.protocol) ? referrer.origin + '/' : '';
+  function measurementContext() {
+    const current = new URL(location.href);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical || !hasSafeTrackingUrl(current)) return null;
+    const page = new URL(canonical.href);
+    if (page.origin !== current.origin || page.pathname.replace(/\/$/, '') !== current.pathname.replace(/\/$/, '')) {
+      return null;
+    }
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    if (referrer && (!/^https?:$/.test(referrer.protocol) || !hasSafeTrackingUrl(referrer) ||
+      (referrer.origin !== current.origin && referrer.pathname !== '/'))) return null;
+
+    page.search = current.search;
+    return { page_location: page.href, page_referrer: referrer ? referrer.origin + '/' : '' };
   }
 
   function loadAnalytics() {
     if (providerLoaded || readChoice() !== 'allowed') return;
+    const context = measurementContext();
+    // The Google tag can inspect the browser URL itself, so block loading on any unsafe URL.
+    if (!context) return;
     providerLoaded = true;
     window[optedOutKey] = false;
     const queue = window.sstAnalyticsLayer ||= [];
@@ -43,10 +50,9 @@
       allow_ad_personalization_signals: false,
       send_page_view: false,
       cookie_domain: 'saasspendtrack.com',
-      page_location: pageLocation(),
-      page_referrer: referrerOrigin(),
+      ...context,
     });
-    tag('event', 'page_view');
+    tag('event', 'page_view', context);
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
