@@ -66,7 +66,7 @@
    .pricing-hero h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(38px, 5.1vw, 76px); line-height: 1.02; letter-spacing: -.045em; margin: 0; color: #132c23; }
    .pricing-hero p { font-size: 17px; line-height: 1.55; color: #405a50; margin: 0; }
    .pricing-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 36px; }
-   .pricing-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 14px; padding: clamp(16px, 2vw, 28px); border: 1px solid #d7e5dc; border-radius: 14px; background: #fff; }
+   .pricing-page .pricing-card { min-width: 0; width: auto; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 14px; padding: clamp(16px, 2vw, 28px); border: 1px solid #d7e5dc; border-radius: 14px; background: #fff; }
    .pricing-card--founding { background: #eef8f2; border-color: #629b7a; }
    .pricing-card h2 { margin: 0 0 6px; color: #132c23; font-size: 25px; }
    .pricing-card p { margin: 0; color: #405a50; line-height: 1.5; font-size: 14px; }
@@ -77,9 +77,29 @@
    .pricing-card a.pricing-cta { display: block; align-self: end; background: #e1f2e8; color: #123e2b; text-align: center; padding: 12px 8px; border-radius: 8px; font-weight: 700; text-decoration: none; }
    .pricing-card--founding a.pricing-cta { background: #164b35; color: #fff; }
    .pricing-card a.pricing-cta:hover { box-shadow: inset 0 0 0 2px currentColor; }
-   .pricing-card a.pricing-cta:focus-visible { outline: 3px solid #287651; outline-offset: 3px; }
+   .pricing-hero a:focus-visible, .pricing-faq-section summary:focus-visible, .pricing-card a.pricing-cta:focus-visible { outline: 3px solid #287651; outline-offset: 3px; }
    @media (max-width: 1050px) { .pricing-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
    @media (max-width: 580px) { .pricing-hero, .pricing-cols { grid-template-columns: 1fr; } .pricing-hero { gap: 16px; } }
+   .pricing-hero a { display: inline-block; margin-top: 12px; color: #164b35; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+   .pricing-comparison { max-width: 1440px; margin: 0 auto 56px; padding-inline: clamp(18px, 4vw, 64px); scroll-margin-top: 100px; }
+   .pricing-comparison h2 { margin: 0 0 8px; color: #132c23; font-size: clamp(26px, 3vw, 38px); }
+   .pricing-comparison p { margin: 0 0 16px; color: #405a50; }
+   .pricing-comparison .pricing-scroll-hint { display: none; font-size: 13px; }
+   .pricing-table-scroll { overflow-x: auto; border: 1px solid #d7e5dc; border-radius: 14px; }
+   .pricing-table-scroll:focus-visible { outline: 3px solid #287651; outline-offset: 3px; }
+   .pricing-table { width: 100%; min-width: 830px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; color: #344e42; background: #fff; }
+   .pricing-table th, .pricing-table td { padding: 14px 16px; text-align: left; vertical-align: top; line-height: 1.45; }
+   .pricing-table th { color: #132c23; font-weight: 700; }
+   .pricing-table thead th { background: #eef8f2; }
+   .pricing-table tbody tr > * { border-top: 1px solid #d7e5dc; }
+   .pricing-table tr > :first-child { position: sticky; z-index: 1; left: 0; width: clamp(115px, 20vw, 240px); border-right: 1px solid #d7e5dc; }
+   .pricing-table tbody th { background: #f7fbf8; }
+   .pricing-table .pricing-table-group th { position: static; width: auto; border-right: 0; background: #eef8f2; }
+   @media (max-width: 910px) {
+     .pricing-comparison .pricing-scroll-hint { display: block; }
+     .pricing-table th, .pricing-table td { padding-inline: 12px; }
+     .pricing-table .pricing-table-group span { position: sticky; left: 12px; }
+   }
    .pricing-faq-section { max-width: 760px; margin: 0 auto 60px; padding: 0 24px; }
    .pricing-faq-section h2 { font-size: 24px; margin: 0 0 20px; }
    .faq-item { border: 1px solid #e4e7ec; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; background: #fff; }
@@ -98,18 +118,18 @@
       <nav class="site-header-links" id="site-menu" aria-label="Main navigation">
         <a href="https://saasspendtrack.com/features/">Product</a>
         <a href="https://saasspendtrack.com/pricing/" aria-current="page" data-pricing-cta>Pricing</a>
-        <a href="https://saasspendtrack.com/compare/">Compare</a>
+        <a href="https://saasspendtrack.com/compare/">Compare alternatives</a>
         <a href="https://saasspendtrack.com/tools/">Free tools</a>
         <a href="https://saasspendtrack.com/blog/">Guides</a>
         <a href="https://saasspendtrack.com/product-updates/">What’s new</a>
         <a href="https://saasspendtrack.com/about/">About</a>
         <a href="/trust/">Trust Center</a>
         <a class="site-menu-login" href="https://app.saasspendtrack.com/?mode=login">Log in</a>
-        <a href="/book-demo/">Book a demo</a>
+        <a href="/book-demo/#request-title">Book a demo</a>
       </nav>
       <div class="site-header-actions">
         <a class="site-login" href="https://app.saasspendtrack.com/?mode=login">Log in</a>
-        <a class="btn btn-primary btn-sm site-trial" href="https://app.saasspendtrack.com/?mode=trial" data-plg="nav-cta" data-trial-cta>Get started free</a>
+        <a class="btn btn-primary btn-sm site-trial" href="https://app.saasspendtrack.com/?mode=trial" data-plg="nav-cta" data-trial-cta>Start free trial</a>
         <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
       </div>
     </div>
@@ -117,16 +137,21 @@
 <main id="main-content" tabindex="-1">
 
 <section class="pricing-hero">
-  <h1>Get ahead of your next SaaS renewal.</h1>
-  <p>Start with seven days of Growth. Keep tracking on Free after your trial, or choose a paid annual plan when you need more room.</p>
+  <h1>Plans and pricing</h1>
+  <div><p>Try Growth for seven days, then continue on Free automatically. Choose an annual plan when you need more contracts or teammates.</p><a href="#compare-plans">Compare plan features</a></div>
 </section>
 
 <div class="pricing-cols">
   <section class="pricing-card" id="free" aria-labelledby="plan-free">
     <div><h2 id="plan-free">Free</h2><p>Track renewals for a small software portfolio.</p></div>
-    <div><div class="pricing-amount">$0</div><p>No credit card required.</p></div>
-    <a class="pricing-cta" href="https://app.saasspendtrack.com/?mode=trial" data-trial-cta>Get started free</a>
-    <ul class="pricing-features"><li>Seven days of Growth first</li><li>Up to 10 editable active contracts on Free</li><li>Up to two workspace members</li><li>Saved contracts stay in your workspace</li></ul>
+    <div><div class="pricing-amount">$0</div><p>Free after the 7-day Growth trial. No credit card required.</p></div>
+    <a class="pricing-cta" href="https://app.saasspendtrack.com/?mode=trial" data-trial-cta>Start free trial</a>
+    <ul class="pricing-features">
+      <li>Track renewal dates for your active contracts</li>
+      <li>Edit up to 10 active contracts</li>
+      <li>Share one workspace with up to two members</li>
+      <li>View and export saved contracts above the editing limit</li>
+    </ul>
   </section>
   <section class="pricing-card pricing-card--founding" id="founding" aria-labelledby="plan-founding">
     <div><h2 id="plan-founding">Founding</h2><p>Growth features with a locked annual base price.</p></div>
@@ -143,10 +168,51 @@
   <section class="pricing-card" id="enterprise" aria-labelledby="plan-enterprise">
     <div><h2 id="plan-enterprise">Enterprise</h2><p>Discuss your hosting, identity, and security requirements.</p></div>
     <div><div class="pricing-amount">Custom</div><p>Pricing based on your requirements.</p></div>
-    <a class="pricing-cta" href="/book-demo/">Book a demo</a>
+    <a class="pricing-cta" href="/book-demo/#request-title">Book an Enterprise demo</a>
     <ul class="pricing-features"><li>Contract capacity planning</li><li>Hosting and identity requirements review</li><li>Security and procurement discussion</li></ul>
   </section>
 </div>
+
+<section class="pricing-comparison" id="compare-plans" tabindex="-1" aria-labelledby="compare-plans-heading">
+  <h2 id="compare-plans-heading">Compare plans</h2>
+  <p id="compare-plans-description">Free limits apply after your seven-day Growth trial. Founding and Growth include the same features and workspace limits. Rows marked “Growth trial” show what you can try in the first seven days. Enterprise scope is confirmed during the demo.</p>
+  <p class="pricing-scroll-hint">Scroll sideways to see all plans.</p>
+  <div class="pricing-table-scroll" role="region" aria-labelledby="compare-plans-heading" aria-describedby="compare-plans-description" tabindex="0">
+    <table class="pricing-table" aria-labelledby="compare-plans-heading">
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Founding</th><th scope="col">Growth</th><th scope="col">Enterprise</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Price (USD)</th><td>$0</td><td>$2,990/year</td><td>$4,800/year</td><td>Custom</td></tr>
+        <tr><th scope="row">Editable active contracts</th><td>Up to 10</td><td>Up to 250</td><td>Up to 250</td><td>Discuss capacity</td></tr>
+        <tr><th scope="row">Workspace members</th><td>Up to 2</td><td>Up to 50</td><td>Up to 50</td><td>Discuss requirements</td></tr>
+        <tr><th scope="row">Additional contract capacity</th><td>Upgrade for more capacity</td><td>$100/year per additional 50</td><td>$100/year per additional 50</td><td>Discuss capacity</td></tr>
+        <tr><th scope="row">Pricing and procurement</th><td>Continues automatically after trial</td><td>Annual base price locked for life, subject to cohort availability</td><td>Annual billing, paid upfront</td><td>Hosting, identity, security and procurement review</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="pricing-table-group"><th scope="rowgroup" colspan="5"><span>Contracts and renewals</span></th></tr>
+        <tr><th scope="row">Subscriptions and contract register</th><td>Track and edit up to 10 active contracts</td><td>Keep owners, spend and renewal dates together</td><td>Keep owners, spend and renewal dates together</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Renewal Center</th><td>Track renewal dates on editable contracts</td><td>Review notice deadlines, alerts and renewal guides</td><td>Review notice deadlines, alerts and renewal guides</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Contract Review</th><td>Growth trial</td><td>Review extracted terms and pricing against the original PDF, including scanned pages</td><td>Review extracted terms and pricing against the original PDF, including scanned pages</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Owner Inbox</th><td>Growth trial</td><td>Review missing contract evidence and items that need attention</td><td>Review missing contract evidence and items that need attention</td><td>Confirm scope</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="pricing-table-group"><th scope="rowgroup" colspan="5"><span>Spend and reporting</span></th></tr>
+        <tr><th scope="row">Invoices and overcharge detection</th><td>Growth trial</td><td>Track invoices and flag potential overcharges</td><td>Track invoices and flag potential overcharges</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Spend analytics and reporting</th><td>Growth trial</td><td>Review spend by vendor or department and generate reports</td><td>Review spend by vendor or department and generate reports</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Ask Track</th><td>Growth trial</td><td>Ask questions about workspace spend and renewals</td><td>Ask questions about workspace spend and renewals</td><td>Confirm scope</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="pricing-table-group"><th scope="rowgroup" colspan="5"><span>Vendors and workspace</span></th></tr>
+        <tr><th scope="row">Vendor register</th><td>Growth trial</td><td>Track vendors, stakeholders and procurement history</td><td>Track vendors, stakeholders and procurement history</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">InfoSec reviews and vendor approvals</th><td>Growth trial</td><td>Record security reviews, approvals and next review dates</td><td>Record security reviews, approvals and next review dates</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Command Centre and CSV import</th><td>Growth trial</td><td>Map spreadsheet columns and resume staged imports</td><td>Map spreadsheet columns and resume staged imports</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Saved contract access and exports</th><td>View and export saved contracts above the editing limit</td><td>Export workspace records and invoices</td><td>Export workspace records and invoices</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Team &amp; access</th><td>Up to 2 workspace members</td><td>Up to 50 workspace members</td><td>Up to 50 workspace members</td><td>Confirm scope</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <section class="pricing-faq-section">
   <h2>Pricing questions</h2>
@@ -155,8 +221,8 @@
     <p>Growth remains available at $4,800 USD per year, paid upfront. Existing customers keep their agreed price. We honor valid prior offers.</p>
   </details>
   <details class="faq-item">
-    <summary>Can I try it before paying?</summary>
-    <p>Yes. Start with seven days of Growth, then continue on Free. No credit card required.</p>
+    <summary>What happens when my free trial ends?</summary>
+    <p>Your workspace automatically moves to Free. You can edit up to 10 active contracts with up to two workspace members. Saved contracts above the editing limit remain available to view and export.</p>
   </details>
   <details class="faq-item">
     <summary>What if I manage more than 250 contracts?</summary>
@@ -182,7 +248,6 @@
 </footer>
 
 <script src="../campaign-links.js"></script>
-<script>document.querySelectorAll("[data-trial-cta]").forEach(link => updateCampaignLink(link));</script>
 <script src="../site-ui.js" defer></script>
 <script src="../founding-offer.js" defer></script>
 </body>

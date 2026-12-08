@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Check a SaaS contract | SaaS Spend Track</title>
-  <meta name="description" content="Check the renewal date, auto-renew language and notice deadline in one contract locally in your browser. No signup required.">
+  <meta name="description" content="Review SaaS order forms and master agreements side by side. Find key clauses, see source pages, and download a report. No signup required.">
   <link rel="canonical" href="https://saasspendtrack.com/contract-check/">
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/conversion.css">
+  <link rel="stylesheet" href="/contract-check/review.css">
   <script src="/campaign-links.js" defer></script>
   <script src="/site-ui.js" defer></script>
-  <script src="/contract-check/check.js" type="module"></script>
+  <script src="/contract-check/check.js?v=review-1" type="module"></script>
 </head>
-<body class="conversion-page">
+<body class="conversion-page contract-check-page">
 <a class="site-skip" href="#main-content">Skip to content</a>
 <header class="site-header">
     <div class="site-header-row">
@@ -42,23 +43,28 @@
 <div class="conversion-grid">
   <section class="conversion-intro" aria-labelledby="check-title">
     <p class="conversion-eyebrow">Free SaaS contract check</p>
-    <h1 id="check-title">Find when you need to act before renewal.</h1>
-    <p class="conversion-lead">Choose one contract or paste its renewal clause. See the dates and terms we can identify, with the source text beside them.</p>
+    <h1 id="check-title">Free SaaS contract and renewal checker</h1>
+    <p class="conversion-lead">Add an order form to see its key terms beside the source. Compare an MSA when the order refers to one, and download the review for Finance.</p>
     <ul class="conversion-list">
-      <li>See whether the contract says it renews automatically.</li>
+      <li>Review renewal, pricing, liability, termination and other key clauses.</li>
       <li>Find the notice period and calculate the date to give notice when the terms are clear.</li>
-      <li>Compare conflicting notice terms before acting.</li>
+      <li>Open page references and flag missing or conflicting terms.</li>
     </ul>
   </section>
   <section class="conversion-card" aria-labelledby="reader-title">
     <h2 id="reader-title">Check a contract</h2>
-    <p id="reader-privacy">Your document is read in this browser. No account is required and this tool does not upload or save the document.</p>
+    <p id="reader-privacy">Your document is processed in this browser. No signup is required. Save the report before closing or refreshing this page.</p>
     <form id="contract-check-form" aria-describedby="reader-privacy">
-      <label for="contract-file">Choose a PDF or text file</label>
-      <input id="contract-file" type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="reader-limits">
-      <p id="reader-limits" class="conversion-detail">PDFs with selectable text or TXT, up to 10 MB and 40 pages. For a scan, paste the clause or use OCR in the workspace.</p>
-      <label for="contract-text">Or paste the relevant clauses</label>
-      <textarea id="contract-text" rows="4" maxlength="250000" placeholder="Paste the renewal date, renewal terms, and notice clause…"></textarea>
+      <label for="contract-label">Contract label (optional)</label>
+      <input id="contract-label" type="text" maxlength="80" placeholder="e.g. Sales dialer" autocomplete="off">
+      <label for="contract-file">Choose an order form or contract</label>
+      <input id="contract-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.md,application/pdf,image/png,image/jpeg,text/plain" aria-describedby="reader-limits">
+      <p id="reader-limits" class="conversion-detail">PDF, PNG, JPG or text, up to 10 MB and 40 PDF pages. Scans use English OCR in your browser.</p>
+      <details class="review-paste" id="paste-clauses">
+        <summary>Paste clauses instead</summary>
+        <label for="contract-text">Relevant clauses</label>
+        <textarea id="contract-text" rows="4" maxlength="250000" placeholder="Paste the contract text or relevant clauses…"></textarea>
+      </details>
       <div class="conversion-actions">
         <button class="btn btn-primary" id="check-submit" type="submit">Check contract</button>
         <button class="conversion-link" id="sample-contract" type="button">Try a sample</button>
@@ -66,10 +72,63 @@
       </div>
     </form>
     <p id="check-status" class="conversion-detail" role="status"></p>
-    <div id="check-results" hidden tabindex="-1"></div>
     <noscript><p>Enable JavaScript to run the contract check locally.</p></noscript>
   </section>
 </div>
+<section id="document-review" class="review-workspace" aria-labelledby="review-title" hidden>
+  <header class="conversion-card review-toolbar">
+    <div>
+      <h2 id="review-title" tabindex="-1">Contract review</h2>
+      <p id="review-document-name"></p>
+    </div>
+    <div class="conversion-actions">
+      <button class="btn btn-primary" id="download-review" type="button">Download report</button>
+      <button class="conversion-link" id="print-review" type="button">Print or save as PDF</button>
+    </div>
+  </header>
+  <div class="review-columns">
+    <section class="conversion-card review-source" aria-labelledby="source-title">
+      <h2 id="source-title">Source documents</h2>
+      <div class="conversion-actions">
+        <button type="button" class="conversion-link" id="show-order" aria-pressed="true">Order form</button>
+        <button type="button" class="conversion-link" id="show-agreement" aria-pressed="false" disabled>MSA</button>
+        <button type="button" class="conversion-link" id="preview-page" hidden>Preview PDF page</button>
+        <a id="open-original" target="_blank" rel="noopener noreferrer" hidden>Open original</a>
+      </div>
+      <div id="source-preview" class="review-source-pages" hidden>
+        <p id="preview-status" class="conversion-detail" role="status"></p>
+        <div id="page-canvas"></div>
+      </div>
+      <div id="source-pages" class="review-source-pages" tabindex="0" aria-label="Extracted source pages"></div>
+    </section>
+    <section class="conversion-card review-results" aria-labelledby="review-results-title">
+      <h2 id="review-results-title">Terms and clauses</h2>
+      <div class="review-agreement">
+        <label for="agreement-file">Attach signed MSA or governing amendment</label>
+        <input type="file" id="agreement-file" accept=".pdf,.png,.jpg,.jpeg,.txt,.md,application/pdf,image/png,image/jpeg,text/plain">
+        <div id="published-agreement" hidden>
+          <label for="agreement-version">Salesforce published MSA version</label>
+          <select id="agreement-version"></select>
+          <a id="agreement-archive" target="_blank" rel="noopener noreferrer">Salesforce agreement archive</a>
+        </div>
+        <label id="agreement-confirm-label" hidden><input type="checkbox" id="agreement-confirm"> I verified this is the governing agreement</label>
+        <p id="agreement-status" class="conversion-detail" role="status"></p>
+      </div>
+      <div id="check-results"></div>
+      <div id="clause-review"></div>
+    </section>
+  </div>
+</section>
+<section id="renewal-brief" class="conversion-card renewal-brief" aria-labelledby="brief-title" hidden>
+  <h2 id="brief-title" tabindex="-1">SaaS renewal brief</h2>
+  <p>Estimated notice deadlines are listed earliest first. Verify the signed terms, amendments and delivery instructions before sending notice.</p>
+  <ol id="brief-contracts"></ol>
+  <div class="conversion-actions">
+    <button class="btn btn-primary" id="print-brief" type="button">Print or save as PDF</button>
+    <button class="conversion-link" id="check-another" type="button">Check another contract</button>
+    <button class="conversion-link" id="clear-brief" type="button">Clear brief</button>
+  </div>
+</section>
 <section class="conversion-next" aria-labelledby="check-next-title">
   <div>
     <h2 id="check-next-title">Track every renewal in one workspace.</h2>
@@ -78,6 +137,17 @@
   <div class="conversion-actions">
     <a class="btn btn-primary" href="https://app.saasspendtrack.com/?mode=trial" data-trial-cta>Start free trial</a>
     <a class="btn btn-dark-outline" href="/book-demo/">Book a demo</a>
+  </div>
+</section>
+<section class="conversion-next" aria-labelledby="check-guide-title">
+  <div>
+    <h2 id="check-guide-title">How do I find a SaaS cancellation deadline?</h2>
+    <p>Find the renewal date and notice clause in the signed agreement. For a calendar-day window, count back from the renewal date. Check when notice must be received, who receives it, and which delivery methods the contract accepts.</p>
+    <p>If the order form incorporates a master services agreement, compare the relevant terms and amendments before confirming the date.</p>
+  </div>
+  <div>
+    <p><a href="/saas-renewal-tracking/#notice-deadline-example">See a worked cancellation deadline example</a></p>
+    <p><a href="/tools/saas-renewal-tracker-template/">Download the free renewal tracker template</a></p>
   </div>
 </section>
 </main>

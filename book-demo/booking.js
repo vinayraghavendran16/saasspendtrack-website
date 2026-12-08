@@ -1,6 +1,7 @@
 (() => {
   const fallback = document.querySelector('#booking-link');
   const container = document.querySelector('#booking-widget');
+  const trigger = document.querySelector('#booking-embed');
   const destination = new URL(fallback.href);
   const calendlyOrigin = destination.origin;
   const currentPage = new URL(location.href);
@@ -13,20 +14,14 @@
   }
   fallback.href = destination.href;
 
-  // The widget script runs on this page. Use the direct link when the page
-  // or referrer has a URL parameter we didn't explicitly approve.
-  const hasSafeUrl = url => !url.hash && [...url.searchParams].every(([key, value]) =>
-    (campaignKeys.includes(key) || key === 'utm_id') && validTag(value));
-  if (!hasSafeUrl(currentPage) || (document.referrer && !hasSafeUrl(new URL(document.referrer)))) return;
-
   const seen = new Set();
   const bookedPath = /^https:\/\/api\.calendly\.com\/scheduled_events\/([a-z0-9-]{1,80})$/i;
   const inviteePath = /^https:\/\/api\.calendly\.com\/scheduled_events\/([a-z0-9-]{1,80})\/invitees\/([a-z0-9-]{1,80})$/i;
 
   function analyticsAllowed() {
     const choices = document.cookie.split(';').map(cookie => cookie.trim())
-      .filter(cookie => cookie.startsWith('__Secure-sst-analytics-choice='));
-    return choices.length === 1 && choices[0] === '__Secure-sst-analytics-choice=allowed' &&
+      .filter(cookie => cookie.startsWith('__Host-sst-analytics-v2='));
+    return choices.length === 1 && choices[0] === '__Host-sst-analytics-v2=allowed' &&
       window['ga-disable-G-S1JFMW83CE'] === false && Array.isArray(window.sstAnalyticsLayer);
   }
 
@@ -46,21 +41,21 @@
     const booking = invitee[2];
     if (seen.has(booking)) return;
     seen.add(booking);
-    try {
-      const key = 'sst-calendly-demo:' + booking;
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, '1');
-    } catch (_) {}
     track('event', 'demo_booked', { booking_surface: 'calendly_embed' });
   });
 
-  const script = document.createElement('script');
-  script.src = 'https://assets.calendly.com/assets/external/widget.js';
-  script.async = true;
-  script.addEventListener('load', () => {
-    if (!window.Calendly?.initInlineWidget) return;
-    window.Calendly.initInlineWidget({ url: destination.href, parentElement: container });
+  trigger.hidden = false;
+  trigger.addEventListener('click', () => {
+    const calendar = document.createElement('iframe');
+    const embed = new URL(destination.href);
+    embed.searchParams.set('embed_domain', location.hostname);
+    embed.searchParams.set('embed_type', 'Inline');
+    calendar.title = container.dataset.title;
+    calendar.referrerPolicy = 'no-referrer';
+    calendar.src = embed.href;
+    container.append(calendar);
     container.hidden = false;
+    calendar.focus();
+    trigger.hidden = true;
   }, { once: true });
-  document.head.append(script);
 })();
