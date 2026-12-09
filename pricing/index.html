@@ -95,6 +95,8 @@
    .pricing-features li { padding: 6px 0 6px 18px; position: relative; font-size: 14px; line-height: 1.5; color: #344e42; }
    .pricing-features li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: #18835a; }
    .pricing-card a.pricing-cta { display: block; align-self: end; background: #e1f2e8; color: #123e2b; text-align: center; padding: 12px 8px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+   .pricing-card-actions { display: grid; gap: 8px; align-self: end; }
+   .pricing-card a.pricing-cta--whatsapp { background: #fff; box-shadow: inset 0 0 0 1px #629b7a; }
    .pricing-card--founding a.pricing-cta { background: #164b35; color: #fff; }
    .pricing-card a.pricing-cta:hover { box-shadow: inset 0 0 0 2px currentColor; }
    .pricing-hero a:focus-visible, .pricing-faq-section summary:focus-visible, .pricing-card a.pricing-cta:focus-visible { outline: 3px solid #287651; outline-offset: 3px; }
@@ -165,7 +167,10 @@
   <section class="pricing-card" id="free" aria-labelledby="plan-free">
     <div><h2 id="plan-free">Free</h2><p>Track renewals for a small software portfolio.</p></div>
     <div><div class="pricing-amount">$0</div><p>Free forever after the 7-day Growth trial. No credit card required.</p></div>
-    <a class="pricing-cta" href="https://app.saasspendtrack.com/?mode=trial" data-trial-cta>Start free trial</a>
+    <div class="pricing-card-actions">
+      <a class="pricing-cta" href="https://app.saasspendtrack.com/?mode=trial" data-trial-cta>Start free trial</a>
+      <a class="pricing-cta pricing-cta--whatsapp" href="https://wa.me/919566061989?text=Hi%20Vinay%2C%20I%E2%80%99m%20looking%20at%20SaaS%20Spend%20Track%20and%20have%20a%20question%20about%20pricing.">Chat on WhatsApp</a>
+    </div>
     <ul class="pricing-features">
       <li>Track renewal dates for your active contracts</li>
       <li>Edit up to 10 active contracts</li>
