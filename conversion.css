@@ -38,13 +38,20 @@
 .conversion-footer { display: flex; flex-wrap: wrap; gap: 20px; width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 20px 0 30px; font-size: .88rem; }
 @media (max-width: 760px) { .conversion-grid { grid-template-columns: 1fr; } .conversion-main { width: min(100% - 26px, 580px); } .conversion-intro h1 { max-width: 19ch; } }
 
-.booking-page .conversion-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
-.booking-calendar { display: block; width: 100%; height: 740px; border: 0; border-radius: 12px; background: #fff; }
-#booking-embed[hidden], .booking-calendar[hidden] { display: none; }
+.booking-page .site-brand { color: #122b22; }
+.booking-page .conversion-main,
+.booking-page .conversion-footer { width: min(1180px, calc(100% - 40px)); }
+.booking-page .conversion-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); }
+.booking-page .conversion-intro h1 { font-size: clamp(2.25rem, 3.6vw, 3.6rem); max-width: 17ch; }
+.booking-page .conversion-card { padding: clamp(16px, 2.5vw, 28px); }
+.booking-calendar { width: 100%; height: 740px; margin-block: 16px; }
+.booking-calendar[hidden] { display: none; }
 .booking-calendar iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 900px) {
   .booking-page .conversion-grid { grid-template-columns: minmax(0, 1fr); }
-  .booking-page .conversion-card { grid-row: 1; padding-inline: clamp(0px, calc((100vw - 365px) / 4), 24px); }
+  .booking-page .conversion-main,
+  .booking-page .conversion-footer { width: min(680px, calc(100% - 28px)); }
+  .booking-page .conversion-card { grid-row: 1; }
 }
 
 .renewal-brief { margin-top: 36px; }

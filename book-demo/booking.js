@@ -1,8 +1,6 @@
 (() => {
-  const fallback = document.querySelector('#booking-link');
   const container = document.querySelector('#booking-widget');
-  const trigger = document.querySelector('#booking-embed');
-  const destination = new URL(fallback.href);
+  const destination = new URL(container.dataset.url);
   const calendlyOrigin = destination.origin;
   const currentPage = new URL(location.href);
   const campaignParams = currentPage.searchParams;
@@ -12,7 +10,6 @@
     const value = campaignParams.get(key);
     if (value && validTag(value)) destination.searchParams.set(key, value);
   }
-  fallback.href = destination.href;
 
   const seen = new Set();
   const bookedPath = /^https:\/\/api\.calendly\.com\/scheduled_events\/([a-z0-9-]{1,80})$/i;
@@ -44,18 +41,12 @@
     track('event', 'demo_booked', { booking_surface: 'calendly_embed' });
   });
 
-  trigger.hidden = false;
-  trigger.addEventListener('click', () => {
-    const calendar = document.createElement('iframe');
-    const embed = new URL(destination.href);
-    embed.searchParams.set('embed_domain', location.hostname);
-    embed.searchParams.set('embed_type', 'Inline');
-    calendar.title = container.dataset.title;
-    calendar.referrerPolicy = 'no-referrer';
-    calendar.src = embed.href;
-    container.append(calendar);
-    container.hidden = false;
-    calendar.focus();
-    trigger.hidden = true;
-  }, { once: true });
+  const calendar = document.createElement('iframe');
+  destination.searchParams.set('embed_domain', location.hostname);
+  destination.searchParams.set('embed_type', 'Inline');
+  calendar.title = container.dataset.title;
+  calendar.referrerPolicy = 'no-referrer';
+  calendar.src = destination.href;
+  container.append(calendar);
+  container.hidden = false;
 })();

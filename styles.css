@@ -1379,6 +1379,22 @@ body.product-home .final-cta .btn-primary:hover { background:#bce9cd; }
   .site-menu-toggle { padding-inline:7px; }
 }
 
+@media (max-width: 560px) {
+  .site-header-row:has(.site-header-actions a[href^="https://wa.me/"]) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 8px;
+  }
+  .site-header-row:has(.site-header-actions a[href^="https://wa.me/"]) .site-header-actions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .site-header-row:has(.site-header-actions a[href^="https://wa.me/"]) .site-header-links {
+    grid-row: 3;
+  }
+}
+
 /* Inner pages use the same surfaces and visual hierarchy as the homepage. */
 body.inner-page { background:#fcfefc; }
 .inner-page :is(.product-page-hero,.cmp-hero,.tl-hero,.tpl-hero,.calc-hero,.pricing-hero,.faq-hero,.about-hero,.blog-hero) {
