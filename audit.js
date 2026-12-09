@@ -21,7 +21,7 @@ const fs = require('fs');
 
 const ROOT = __dirname;
 const PAGES = [
-  '/', '/pricing/', '/about/', '/faq/', '/compare/',
+  '/', '/first-10/', '/pricing/', '/about/', '/faq/', '/compare/',
   '/compare/vendr-alternative/', '/compare/zluri-alternative/',
   '/compare/torii-alternative/', '/compare/spendflo-alternative/',
   '/compare/spendesk-alternative/', '/compare/ramp-alternative/',
@@ -184,6 +184,7 @@ const PAGE_CHECK = `
       // Third-party scripts we don't control (and that work in real browsers)
       const IGNORE_HOSTS = [
         'www.googletagmanager.com', 'www.google-analytics.com',
+        'assets.apollo.io', '/api/e',
       ];
       const skipReq = (url) => IGNORE_HOSTS.some(h => url.includes(h));
       page.on('requestfailed', req => { if (!skipReq(req.url())) failedReqs.push({ url: req.url(), err: req.failure()?.errorText }); });

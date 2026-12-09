@@ -6,6 +6,13 @@
     destination.searchParams.set('mode', link.matches('.site-login, .site-menu-login') ? 'login' : 'trial');
     link.href = destination.href;
   }
+  // Tell Vinay which page a WhatsApp chat started from.
+  for (const link of document.querySelectorAll('a[href^="https://wa.me/"]')) {
+    const destination = new URL(link.href);
+    const page = location.pathname === '/' ? 'home page' : location.pathname.replace(/\/$/, '') + ' page';
+    const text = `Hi Vinay, I'm on the ${page} of SaaS Spend Track and have a question.`;
+    link.href = destination.origin + destination.pathname + '?text=' + encodeURIComponent(text);
+  }
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('#site-menu');
   const toggle = header.querySelector('.site-menu-toggle');

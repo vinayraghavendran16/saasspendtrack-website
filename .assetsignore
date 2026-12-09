@@ -16,8 +16,10 @@
 !*.xml
 !*.zip
 !/product-updates/current.json
+!/proof.json
 !/_headers
 !/_redirects
 .git/
 node_modules/
 .wrangler/
+/worker/

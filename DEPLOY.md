@@ -58,3 +58,35 @@ saasspendtrack/
 ## Updating the site
 
 Every push to `main` triggers an automatic rebuild on Cloudflare Pages. Just edit, commit, and push.
+
+## Cookieless event counter (`worker/index.js`)
+
+The site now deploys as static assets plus a small Worker. Static files are served first, so the Worker only handles `/api/*`:
+
+- `POST /api/e` records an anonymous event (name, page path, UTM tags) in Workers Analytics Engine. No cookies, IP addresses or identifiers are stored.
+- `GET /api/stats?from=YYYY-MM-DD&to=YYYY-MM-DD[&format=csv]` returns weekly counts per event. It needs the header `Authorization: Bearer <STATS_TOKEN>`.
+
+Before merging, in Cloudflare:
+
+1. Make sure Workers Analytics Engine is available on the account (Workers & Pages > Analytics Engine). The dataset `sst_site_events` is created on the first write.
+2. Set three secrets on the `saasspendtrack-website` Worker:
+   - `STATS_TOKEN`: any long random string; you use it to read `/api/stats`.
+   - `CF_ACCOUNT_ID`: your Cloudflare account ID.
+   - `CF_API_TOKEN`: an API token with **Account Analytics: Read**.
+
+   ```bash
+   npx wrangler secret put STATS_TOKEN
+   npx wrangler secret put CF_ACCOUNT_ID
+   npx wrangler secret put CF_API_TOKEN
+   ```
+3. Weekly numbers: `curl -H "Authorization: Bearer $STATS_TOKEN" "https://saasspendtrack.com/api/stats?format=csv"`.
+
+Events counted: `cta_click`, `first10_view`, `trial_click`, `contract_check_completed`, `contract_check_saved`, `whatsapp_click`, `demo_click`, `pricing_view`.
+
+## Social proof line
+
+Edit `/proof.json` (`cancel_by_dates_tracked`). The homepage line stays hidden until the number is 100 or more.
+
+## Apollo website visitor tracker
+
+Paste the `appId` from Apollo's install snippet into `apolloAppId` in `visitor-privacy.js`. It loads only for visitors who click Allow.
