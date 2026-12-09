@@ -1,0 +1,23 @@
+# Serve website assets while excluding repository metadata and authoring files.
+*
+!*/
+!*.html
+!*.css
+!*.js
+!*.csv
+!*.ico
+!*.mp4
+!*.pdf
+!*.png
+!*.svg
+!*.txt
+!*.webp
+!*.woff2
+!*.xml
+!*.zip
+!/product-updates/current.json
+!/_headers
+!/_redirects
+.git/
+node_modules/
+.wrangler/

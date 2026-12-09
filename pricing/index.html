@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing | SaaS Spend Track</title>
-  <meta name="description" content="Growth is $4,800 USD per year and includes up to 250 active contracts. Start with seven days of Growth, then continue on Free. No credit card required.">
+  <meta name="description" content="Free forever for 10 active contracts. Founding and Growth include 250 active contracts, unlimited users, and 1-year and 2-year terms.">
   <link rel="canonical" href="https://saasspendtrack.com/pricing/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saasspendtrack.com/pricing/">
   <meta property="og:title" content="Pricing | SaaS Spend Track">
-  <meta property="og:description" content="Growth is $4,800 USD per year and includes up to 250 active contracts. Start with seven days of Growth, then continue on Free. No credit card required.">
+  <meta property="og:description" content="Free forever for 10 active contracts. Founding and Growth include 250 active contracts, unlimited users, and 1-year and 2-year terms.">
   <meta property="og:image" content="https://saasspendtrack.com/og-renewal-workspace.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -27,23 +27,43 @@
   "offers": [
     {
       "@type": "Offer",
-      "url": "https://saasspendtrack.com/pricing/",
+      "url": "https://saasspendtrack.com/pricing/#free",
       "priceCurrency": "USD",
-      "price": "4800",
-      "seller": {
-        "@type": "Organization",
-        "name": "Whizzlead Solutions OPC Private Limited"
-      },
-      "name": "Growth annual plan",
-      "description": "Paid annually in USD. Includes 250 active contracts."
+      "price": "0",
+      "name": "Free",
+      "description": "10 active contracts. Unlimited users. Free forever."
     },
     {
       "@type": "Offer",
-      "name": "Founding annual plan",
-      "url": "https://saasspendtrack.com/pricing/",
+      "url": "https://saasspendtrack.com/pricing/#founding",
       "priceCurrency": "USD",
-      "price": "2990",
-      "description": "Annual USD price locked for life for a limited global cohort."
+      "price": "2499",
+      "name": "Founding · 1-year subscription",
+      "description": "250 active contracts and unlimited users. Paid upfront."
+    },
+    {
+      "@type": "Offer",
+      "url": "https://saasspendtrack.com/pricing/#founding",
+      "priceCurrency": "USD",
+      "price": "3499",
+      "name": "Founding · 2-year subscription",
+      "description": "250 active contracts and unlimited users. Paid upfront."
+    },
+    {
+      "@type": "Offer",
+      "url": "https://saasspendtrack.com/pricing/#growth",
+      "priceCurrency": "USD",
+      "price": "3499",
+      "name": "Growth · 1-year subscription",
+      "description": "250 active contracts and unlimited users. Paid upfront."
+    },
+    {
+      "@type": "Offer",
+      "url": "https://saasspendtrack.com/pricing/#growth",
+      "priceCurrency": "USD",
+      "price": "4999",
+      "name": "Growth · 2-year subscription",
+      "description": "250 active contracts and unlimited users. Paid upfront."
     }
   ]
 }
@@ -65,7 +85,7 @@
    .pricing-hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 36px; align-items: end; padding-block: clamp(44px, 7vw, 98px) 38px; }
    .pricing-hero h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(38px, 5.1vw, 76px); line-height: 1.02; letter-spacing: -.045em; margin: 0; color: #132c23; }
    .pricing-hero p { font-size: 17px; line-height: 1.55; color: #405a50; margin: 0; }
-   .pricing-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 36px; }
+   .pricing-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 36px; }
    .pricing-page .pricing-card { min-width: 0; width: auto; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 14px; padding: clamp(16px, 2vw, 28px); border: 1px solid #d7e5dc; border-radius: 14px; background: #fff; }
    .pricing-card--founding { background: #eef8f2; border-color: #629b7a; }
    .pricing-card h2 { margin: 0 0 6px; color: #132c23; font-size: 25px; }
@@ -140,13 +160,13 @@
 
 <section class="pricing-hero">
   <h1>Plans and pricing</h1>
-  <div><p>Try Growth for seven days, then continue on Free automatically. Choose an annual plan when you need more contracts or teammates.</p><a href="#compare-plans">Compare plan features</a></div>
+  <div><p>Try Growth for seven days, then continue on Free automatically. Choose a 1-year or 2-year subscription when you need more contracts.</p><a href="#compare-plans">Compare plan features</a></div>
 </section>
 
 <div class="pricing-cols">
   <section class="pricing-card" id="free" aria-labelledby="plan-free">
     <div><h2 id="plan-free">Free</h2><p>Track renewals for a small software portfolio.</p></div>
-    <div><div class="pricing-amount">$0</div><p>Free after the 7-day Growth trial. No credit card required.</p></div>
+    <div><div class="pricing-amount">$0</div><p>Free forever after the 7-day Growth trial. No credit card required.</p></div>
     <div class="pricing-card-actions">
       <a class="pricing-cta" href="https://app.saasspendtrack.com/?mode=trial" data-trial-cta>Start free trial</a>
       <a class="pricing-cta pricing-cta--whatsapp" href="https://wa.me/919566061989?text=Hi%20Vinay%2C%20I%E2%80%99m%20looking%20at%20SaaS%20Spend%20Track%20and%20have%20a%20question%20about%20pricing.">Chat on WhatsApp</a>
@@ -154,25 +174,27 @@
     <ul class="pricing-features">
       <li>Track renewal dates for your active contracts</li>
       <li>Edit up to 10 active contracts</li>
-      <li>Share one workspace with up to two members</li>
+      <li>Share one workspace with unlimited users</li>
       <li>View and export saved contracts above the editing limit</li>
     </ul>
   </section>
   <section class="pricing-card pricing-card--founding" id="founding" aria-labelledby="plan-founding">
-    <div><h2 id="plan-founding">Founding</h2><p>Growth features with a locked annual base price.</p></div>
-    <div><div class="pricing-amount">$2,990</div><p>USD per year, paid upfront.</p></div>
+    <div><h2 id="plan-founding">Founding</h2><p>Growth features for a limited founding cohort.</p></div>
+    <div><div class="pricing-amount">$2,499</div><p>USD for 1 year, or $3,499 for 2 years. Paid upfront.</p></div>
     <a class="pricing-cta" data-plan-checkout="founding" href="https://app.saasspendtrack.com/?mode=login&amp;checkout=founding">Choose Founding</a>
-    <ul class="pricing-features"><li>Everything in Growth</li><li>$2,990 annual base price locked for life</li><li data-founding-availability>Limited founding cohort. Sign in to check availability.</li></ul>
+    <ul class="pricing-features"><li>Everything in Growth</li><li>250 active contracts</li><li>Unlimited users</li><li data-founding-availability>Limited founding cohort. Sign in to check availability.</li></ul>
   </section>
   <section class="pricing-card" id="growth" aria-labelledby="plan-growth">
     <div><h2 id="plan-growth">Growth</h2><p>Manage contracts and renewals across your team.</p></div>
-    <div><div class="pricing-amount">$4,800</div><p>USD per year, paid upfront.</p></div>
+    <div><div class="pricing-amount">$3,499</div><p>USD for 1 year, or $4,999 for 2 years. Paid upfront.</p></div>
     <a class="pricing-cta" data-plan-checkout="growth" href="https://app.saasspendtrack.com/?mode=login&amp;checkout=growth">Choose Growth</a>
-    <ul class="pricing-features"><li>Up to 250 active contracts</li><li>Up to 50 workspace members</li><li>Renewal alerts and contract intelligence</li><li>Overcharge detection</li><li>$100/year per additional 50 active contracts</li></ul>
+    <ul class="pricing-features"><li>Up to 250 active contracts</li><li>Unlimited users</li><li>Renewal alerts and contract intelligence</li><li>Overcharge detection</li><li>$100 per additional 50 active contracts, quoted and invoiced separately</li></ul>
   </section>
+</div>
+<div class="pricing-cols">
   <section class="pricing-card" id="enterprise" aria-labelledby="plan-enterprise">
     <div><h2 id="plan-enterprise">Enterprise</h2><p>Discuss your hosting, identity, and security requirements.</p></div>
-    <div><div class="pricing-amount">Custom</div><p>Pricing based on your requirements.</p></div>
+    <div><p>Contact us to discuss your requirements.</p></div>
     <a class="pricing-cta" href="/book-demo/#request-title">Book an Enterprise demo</a>
     <ul class="pricing-features"><li>Contract capacity planning</li><li>Hosting and identity requirements review</li><li>Security and procurement discussion</li></ul>
   </section>
@@ -188,11 +210,11 @@
         <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Founding</th><th scope="col">Growth</th><th scope="col">Enterprise</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Price (USD)</th><td>$0</td><td>$2,990/year</td><td>$4,800/year</td><td>Custom</td></tr>
+        <tr><th scope="row">Price (USD)</th><td>$0</td><td>$2,499 for 1 year<br>$3,499 for 2 years</td><td>$3,499 for 1 year<br>$4,999 for 2 years</td><td>Contact us</td></tr>
         <tr><th scope="row">Editable active contracts</th><td>Up to 10</td><td>Up to 250</td><td>Up to 250</td><td>Discuss capacity</td></tr>
-        <tr><th scope="row">Workspace members</th><td>Up to 2</td><td>Up to 50</td><td>Up to 50</td><td>Discuss requirements</td></tr>
-        <tr><th scope="row">Additional contract capacity</th><td>Upgrade for more capacity</td><td>$100/year per additional 50</td><td>$100/year per additional 50</td><td>Discuss capacity</td></tr>
-        <tr><th scope="row">Pricing and procurement</th><td>Continues automatically after trial</td><td>Annual base price locked for life, subject to cohort availability</td><td>Annual billing, paid upfront</td><td>Hosting, identity, security and procurement review</td></tr>
+        <tr><th scope="row">Workspace members</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Discuss requirements</td></tr>
+        <tr><th scope="row">Additional contract capacity</th><td>Upgrade for more capacity</td><td>$100 per additional 50, quoted and invoiced separately</td><td>$100 per additional 50, quoted and invoiced separately</td><td>Discuss capacity</td></tr>
+        <tr><th scope="row">Pricing and procurement</th><td>Continues automatically after trial</td><td>1-year or 2-year term, subject to cohort availability</td><td>1-year or 2-year term, paid upfront</td><td>Hosting, identity, security and procurement review</td></tr>
       </tbody>
       <tbody>
         <tr class="pricing-table-group"><th scope="rowgroup" colspan="5"><span>Contracts and renewals</span></th></tr>
@@ -213,7 +235,7 @@
         <tr><th scope="row">InfoSec reviews and vendor approvals</th><td>Growth trial</td><td>Record security reviews, approvals and next review dates</td><td>Record security reviews, approvals and next review dates</td><td>Confirm scope</td></tr>
         <tr><th scope="row">Command Centre and CSV import</th><td>Growth trial</td><td>Map spreadsheet columns and resume staged imports</td><td>Map spreadsheet columns and resume staged imports</td><td>Confirm scope</td></tr>
         <tr><th scope="row">Saved contract access and exports</th><td>View and export saved contracts above the editing limit</td><td>Export workspace records and invoices</td><td>Export workspace records and invoices</td><td>Confirm scope</td></tr>
-        <tr><th scope="row">Team &amp; access</th><td>Up to 2 workspace members</td><td>Up to 50 workspace members</td><td>Up to 50 workspace members</td><td>Confirm scope</td></tr>
+        <tr><th scope="row">Team &amp; access</th><td>Unlimited users</td><td>Unlimited users</td><td>Unlimited users</td><td>Confirm scope</td></tr>
       </tbody>
     </table>
   </div>
@@ -223,15 +245,19 @@
   <h2>Pricing questions</h2>
   <details class="faq-item">
     <summary>What happens when the founding offer ends?</summary>
-    <p>Growth remains available at $4,800 USD per year, paid upfront. Existing customers keep their agreed price. We honor valid prior offers.</p>
+    <p>Growth remains available at $3,499 USD for 1 year or $4,999 USD for 2 years, paid upfront. Existing customers keep their agreed price. We honor valid prior offers.</p>
   </details>
   <details class="faq-item">
     <summary>What happens when my free trial ends?</summary>
-    <p>Your workspace automatically moves to Free. You can edit up to 10 active contracts with up to two workspace members. Saved contracts above the editing limit remain available to view and export.</p>
+    <p>Your workspace automatically moves to Free. You can edit up to 10 active contracts and unlimited users. Saved contracts above the editing limit remain available to view and export.</p>
   </details>
   <details class="faq-item">
-    <summary>What if I manage more than 250 contracts?</summary>
-    <p>Each additional block of 50 active contracts costs $100 USD per year.</p>
+    <summary>What if I manage more than 250 contracts on Founding or Growth?</summary>
+    <p>Each additional block of 50 active contracts costs $100 USD and is quoted and invoiced separately. <a href="/book-demo/#request-title">Request additional capacity</a>.</p>
+  </details>
+  <details class="faq-item">
+    <summary>What does Procurement as a Service cost?</summary>
+    <p>The optional add-on costs 5% of savings per contract. <a href="/book-demo/#request-title">Talk to us about procurement</a>.</p>
   </details>
 </section>
 
