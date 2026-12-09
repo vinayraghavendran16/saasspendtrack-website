@@ -1,8 +1,14 @@
 {
   "name": "saasspendtrack-website",
   "compatibility_date": "2026-11-24",
+  // Static files are served first; the Worker only runs for paths with no file (the /api/* event counter).
+  "main": "worker/index.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   },
+  "analytics_engine_datasets": [
+    { "binding": "EVENTS", "dataset": "sst_site_events" }
+  ],
   "previews": {}
 }

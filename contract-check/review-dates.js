@@ -31,6 +31,8 @@ export function renewalSummary(order, agreement) {
     ? date.value - notice.days * dayMs : null;
   return {
     date, deadline,
+    noticeDays: notice?.calendarDays ? notice.days : null,
+    autoRenews: renewal?.value === 'Auto-renew',
     fields: [
       ['Renewal type', renewal?.value || 'Review needed'],
       ['Renewal or end date', date ? formatDate(date.value) : ambiguousDates.length ? 'Confirm numeric date format' : dates.length > 1 ? 'Multiple dates found' : 'Review needed'],

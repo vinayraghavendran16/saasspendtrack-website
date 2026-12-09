@@ -1495,3 +1495,17 @@ body.inner-page { background:#fcfefc; }
   :is(.btn, .pricing-cta, .site-cta, .trust-download-button):is(:hover, :active) { transform: none; }
   :is(.btn, .pricing-cta, .site-cta, .trust-download-button) { transition: none; }
 }
+
+/* Cancel-by Sprint: /first-10/ page and shared inbound additions */
+.first10-page .first10-actions { margin:18px 0 10px; }
+.first10-page .product-page-body ol,
+.first10-page .product-page-body ul { margin:8px 0 0; padding-left:1.25em; color:var(--text-mid); }
+.first10-page .product-page-body li { margin:6px 0; line-height:1.55; }
+.first10-page details.faq { border:1px solid #e4e7ec; border-radius:8px; padding:14px 18px; margin-bottom:8px; background:#fff; }
+.first10-page details.faq summary { font-weight:600; cursor:pointer; color:#123025; }
+.first10-page details.faq[open] summary { margin-bottom:10px; }
+.first10-page details.faq p { margin:0; line-height:1.6; }
+.hero-proof { margin-top:10px; font-size:.95rem; color:var(--text-mid); }
+.check-save-card { margin:24px auto; max-width:780px; padding:clamp(16px,3vw,26px); border:2px solid #15803d; border-radius:14px; background:#f3faf5; }
+.check-save-card h2 { margin:0 0 8px; font-size:clamp(1.2rem,2.6vw,1.6rem); }
+.check-save-card p { margin:0 0 14px; color:var(--text-mid); }
