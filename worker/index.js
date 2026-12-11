@@ -4,7 +4,7 @@
 
 const EVENTS = new Set([
   'cta_click', 'first10_view', 'trial_click', 'contract_check_completed', 'contract_check_saved',
-  'whatsapp_click', 'demo_click', 'pricing_view',
+  'whatsapp_click', 'whatsapp_opt_in_open', 'demo_click', 'pricing_view',
 ]);
 const TAG = /^[a-z0-9_-][a-z0-9._-]{0,79}$/i;
 const PATH = /^\/[a-z0-9/_-]{0,120}$/i;
