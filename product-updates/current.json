@@ -1,7 +1,19 @@
 {
-  "verifiedAppCommit": "d8b783622dfa7a595f89eaf997472e04aac6dd00",
-  "verifiedOn": "2026-12-07",
+  "verifiedAppCommit": "88f3ff2c3addee27e303fb6873fae97b3b416b74",
+  "verifiedOn": "2026-12-11",
   "releases": [
+    {
+      "title": "Discard an unsaved contract review draft",
+      "items": [
+        "Choose Discard draft in Contract Review even before your first save. Confirming leaves saved subscriptions and their original documents intact."
+      ]
+    },
+    {
+      "title": "Open privacy requests from the app",
+      "items": [
+        "Open Individual privacy requests in the app if you need to make a request. The page also lists a support email for people who cannot sign in."
+      ]
+    },
     {
       "title": "Go from upload to Contract Review in one step",
       "items": [
@@ -35,7 +47,7 @@
       "title": "Start with Growth and continue on Free",
       "items": [
         "Get seven days of Growth with a new workspace, then continue automatically on Free. No credit card is required.",
-        "On Free, edit up to 10 active contracts and unlimited users. Your saved records stay in your workspace.",
+        "On Free, edit up to 10 active contracts and invite teammates without a seat limit. Your saved records stay in your workspace.",
         "Workspace owners can choose an available one- or two-year Founding or Growth plan in the app and pay through Razorpay."
       ]
     },
@@ -69,5 +81,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "a9ed9017-873b-45ab-8e5d-c5fcab83d930"
+  "verifiedAppDeployment": "432130ef-2312-4feb-bdda-e5505b33d381"
 }
