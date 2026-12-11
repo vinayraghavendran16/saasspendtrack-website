@@ -1,12 +1,38 @@
 {
-  "verifiedAppCommit": "2a0871448fcde19b260110edf4f7ec29402165d9",
-  "verifiedOn": "2026-12-04",
+  "verifiedAppCommit": "88f3ff2c3addee27e303fb6873fae97b3b416b74",
+  "verifiedOn": "2026-12-11",
   "releases": [
+    {
+      "title": "Discard an unsaved contract review draft",
+      "items": [
+        "Choose Discard draft in Contract Review even before your first save. Confirming leaves saved subscriptions and their original documents intact."
+      ]
+    },
+    {
+      "title": "Open privacy requests from the app",
+      "items": [
+        "Open Individual privacy requests in the app if you need to make a request. The page also lists a support email for people who cannot sign in."
+      ]
+    },
+    {
+      "title": "Go from upload to Contract Review in one step",
+      "items": [
+        "Choose Upload contract from Subscriptions to pick a file directly. Cancelling keeps you on Subscriptions.",
+        "Follow the upload and processing status. Contract Review opens automatically when the file is ready, including when some fields still need review.",
+        "Check extracted values against the original source, then save your edits. If you leave the upload flow, you can open the review later from the uploads list."
+      ]
+    },
+    {
+      "title": "Watch the product walkthrough from sign-in",
+      "items": [
+        "Play the 25-second walkthrough on the sign-in screen to see how renewal notice dates and contract review fit together."
+      ]
+    },
     {
       "title": "Review contracts with their original source",
       "items": [
         "Upload a supported contract from Subscriptions. The workspace processes it in the background and stores the original privately.",
-        "Open Contract Review to check extracted values against the original page. Save an edit and reopen the review with the original evidence after signing in again.",
+        "Use Contract Review to check extracted values against the original page. Save an edit and reopen the review with the original evidence after signing in again.",
         "Review extracted pricing and terms against the signed agreement before making a renewal decision."
       ]
     },
@@ -21,8 +47,8 @@
       "title": "Start with Growth and continue on Free",
       "items": [
         "Get seven days of Growth with a new workspace, then continue automatically on Free. No credit card is required.",
-        "On Free, edit up to 10 active contracts with up to two workspace members. Your saved records stay in your workspace.",
-        "Workspace owners can choose an available Founding or Growth annual plan in the app and pay through Razorpay."
+        "On Free, edit up to 10 active contracts and invite teammates without a seat limit. Your saved records stay in your workspace.",
+        "Workspace owners can choose an available one- or two-year Founding or Growth plan in the app and pay through Razorpay."
       ]
     },
     {
@@ -55,5 +81,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "0ef2e132-e3ff-4569-b834-92ed8306f394"
+  "verifiedAppDeployment": "432130ef-2312-4feb-bdda-e5505b33d381"
 }
