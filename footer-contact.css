@@ -1,0 +1,42 @@
+.footer-contact {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 18px 24px 24px;
+  border-top: 1px solid #d9e8dc;
+  color: #36554a;
+  font-size: .875rem;
+}
+
+.footer-contact h2 {
+  margin: 0 0 8px;
+  color: #153b2c;
+  font-size: 1rem;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+.footer-contact address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.footer-contact-links {
+  display: grid;
+  align-content: start;
+}
+
+.footer-contact a {
+  color: #0e6840;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.footer-contact a:focus-visible {
+  outline: 2px solid #166534;
+  outline-offset: 3px;
+}
