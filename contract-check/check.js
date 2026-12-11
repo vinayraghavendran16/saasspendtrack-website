@@ -219,12 +219,45 @@ function renderSummary() {
     });
     actions.append(add);
   }
-  const trial = element('a', summary.deadline !== null && !review.isSample ? 'Track this renewal for free' : 'Track your renewals for free');
-  trial.href = 'https://app.saasspendtrack.com/?mode=trial';
+  const canSave = summary.deadline !== null && !review.isSample;
+  const trial = element('a', canSave ? 'Save this deadline free' : 'Track your renewals for free');
+  trial.href = 'https://app.saasspendtrack.com/?mode=trial&offer=first10&src=contract_check';
   trial.className = 'btn btn-primary';
   updateCampaignLink(trial);
+  if (canSave) {
+    // Only these fields leave the page, and only in the URL fragment, which browsers never send to a server.
+    trial.hash = 'import=' + importPayload(summary);
+    trial.addEventListener('click', () => window.sstEvent?.('contract_check_saved'));
+    results.append(element('p', 'Save this cancel-by date to a free workspace and get reminders at 60, 30 and 7 days. We will load 9 more contracts for you.'));
+  }
   actions.append(trial);
   results.append(actions);
+  if (!review.isSample) window.sstEvent?.('contract_check_completed');
+}
+
+function isoDay(value) {
+  return value === null || value === undefined ? undefined : new Date(value).toISOString().slice(0, 10);
+}
+
+function importPayload(summary) {
+  const payload = {
+    v: 1,
+    label: labelInput.value.trim().slice(0, 80) || undefined,
+    renewal_date: isoDay(summary.date?.value),
+    notice_days: Number.isInteger(summary.noticeDays) ? summary.noticeDays : undefined,
+    notice_type: Number.isInteger(summary.noticeDays) ? 'calendar' : undefined,
+    cancel_by: isoDay(summary.deadline),
+    auto_renews: summary.autoRenews || undefined,
+  };
+  const encode = data => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data))))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  let encoded = encode(payload);
+  for (const key of ['label', 'notice_type']) {
+    if (encoded.length <= 1500) break;
+    delete payload[key];
+    encoded = encode(payload);
+  }
+  return encoded;
 }
 
 function renderReview() {

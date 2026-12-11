@@ -18,7 +18,7 @@ function updateCampaignLink(link, attribution = {}) {
 // Preserve inbound tags between the public pages in the trial and demo paths.
 (() => {
   const current = new URL(location.href);
-  const routes = new Set(['/get-started/', '/pricing/', '/contract-check/', '/book-demo/', '/demo/', '/renewal-review/',
+  const routes = new Set(['/first-10/', '/get-started/', '/pricing/', '/contract-check/', '/book-demo/', '/demo/', '/renewal-review/',
     '/saas-renewal-tracking/', '/tools/saas-renewal-tracker-template/']);
   const tags = websiteCampaignKeys.flatMap(key => {
     const value = current.searchParams.get(key);
