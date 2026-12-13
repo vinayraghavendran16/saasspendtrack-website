@@ -1,6 +1,6 @@
 {
-  "verifiedAppCommit": "88f3ff2c3addee27e303fb6873fae97b3b416b74",
-  "verifiedOn": "2026-12-11",
+  "verifiedAppCommit": "117e1f8054e4a70d41d8941c41ebc4d6768d78a8",
+  "verifiedOn": "2026-12-13",
   "releases": [
     {
       "title": "Discard an unsaved contract review draft",
@@ -81,5 +81,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "432130ef-2312-4feb-bdda-e5505b33d381"
+  "verifiedAppDeployment": "89afd90f-b68a-47f4-9fd4-c75782a3e76b"
 }
