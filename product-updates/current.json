@@ -1,7 +1,13 @@
 {
-  "verifiedAppCommit": "117e1f8054e4a70d41d8941c41ebc4d6768d78a8",
-  "verifiedOn": "2026-12-13",
+  "verifiedAppCommit": "e4afac604a8f50bc85e7bd9f5bbb6cf75ef2de4f",
+  "verifiedOn": "2026-12-14",
   "releases": [
+    {
+      "title": "Use separate entry points to sign in or get started free",
+      "items": [
+        "Choose Get started free to begin with an email address. If you already have a workspace, choose Sign in."
+      ]
+    },
     {
       "title": "Discard an unsaved contract review draft",
       "items": [
@@ -81,5 +87,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "89afd90f-b68a-47f4-9fd4-c75782a3e76b"
+  "verifiedAppDeployment": "dc5dff7e-f42d-46b9-8ae8-07a6397dbc35"
 }
