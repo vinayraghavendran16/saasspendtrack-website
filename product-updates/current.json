@@ -58,10 +58,10 @@
       ]
     },
     {
-      "title": "Sign in with Google or Microsoft",
+      "title": "Email and connected-account sign-in",
       "items": [
-        "Start your trial and sign in the first time with a single-use email link.",
-        "Connect Google or Microsoft after signing in. Use the connected account on your next visit, or keep signing in with email links."
+        "Start your trial or sign in with a single-use email link.",
+        "Google and Microsoft sign-in are unavailable on the public sign-in screen as of December 20, 2026."
       ]
     },
     {
