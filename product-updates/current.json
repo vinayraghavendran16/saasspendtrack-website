@@ -5,7 +5,7 @@
     {
       "title": "Use separate entry points to sign in or get started free",
       "items": [
-        "Choose Get started free to begin with an email address. If you already have a workspace, choose Sign in."
+        "Choose Get started free to create a workspace. If you already have a workspace, choose Sign in."
       ]
     },
     {
@@ -53,15 +53,15 @@
       "title": "Start with Growth and continue on Free",
       "items": [
         "Get seven days of Growth with a new workspace, then continue automatically on Free. No credit card is required.",
-        "On Free, edit up to 10 active contracts and invite teammates without a seat limit. Your saved records stay in your workspace.",
+        "On Free, edit up to 10 active contracts and share the workspace with up to two users, including the owner. Your saved records stay in your workspace.",
         "Workspace owners can choose an available one- or two-year Founding or Growth plan in the app and pay through Razorpay."
       ]
     },
     {
       "title": "Email and connected-account sign-in",
       "items": [
-        "Start your trial or sign in with a single-use email link.",
-        "Google and Microsoft sign-in are unavailable on the public sign-in screen as of December 20, 2026."
+        "Use Google, Microsoft or a single-use email link to get started or sign in.",
+        "First-time Google or Microsoft users may need to verify their email address. Returning users can sign in to the same workspace."
       ]
     },
     {
