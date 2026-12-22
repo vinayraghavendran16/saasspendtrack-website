@@ -35,6 +35,6 @@
     ga(name);
   }, { capture: true });
 
-  const views = { '/first-10/': 'first10_view', '/pricing/': 'pricing_view' };
+  const views = { '/first-10/': 'first10_view', '/pricing/': 'pricing_view', '/founding-100/': 'founding100_view' };
   if (views[location.pathname]) send(views[location.pathname]);
 })();

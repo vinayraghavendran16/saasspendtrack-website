@@ -33,6 +33,8 @@ The production app uses one-time email links. Self-serve checkout and server-sid
 
 ## Pricing
 
+- [Founding 100 design partner program](https://saasspendtrack.com/founding-100/): 100 qualifying paying companies receive the current Growth cloud features, 250 active contracts and unlimited users for $349 USD upfront for the first 12 months. Year two is $2,499 USD if renewed; prevailing regular plan prices apply from year three. No seven-day trial or free-tier downgrade for the cohort. Request availability and payment instructions directly. The public demo uses synthetic data; custom services and on-premises hosting are separate.
+
 - [Current pricing and plan limits](https://saasspendtrack.com/pricing/) lists current prices, contract and workspace limits, and Founding offer details.
 - Start with seven days of Growth, then continue on Free with up to 10 editable active contracts and unlimited users. No credit card required.
 - Founding is USD 2,499 for one year or USD 3,499 for two years. Growth is USD 3,499 for one year or USD 4,999 for two years. Both include 250 active contracts and unlimited users.
