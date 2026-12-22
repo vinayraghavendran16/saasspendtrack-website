@@ -32,7 +32,7 @@ function updateCampaignLink(link, attribution = {}) {
       destination.pathname !== current.pathname;
     const trialLink = destination.origin === 'https://app.saasspendtrack.com' &&
       destination.pathname === '/' && link.hasAttribute('data-trial-cta');
-    const demoLink = destination.origin === 'https://app.saasspendtrack.com' &&
+    const demoLink = destination.origin === 'https://sst-acme-interactive-demo.pages.dev' &&
       destination.pathname === '/demo/' && link.hasAttribute('data-demo-cta');
     if (!funnelLink && !trialLink && !demoLink) continue;
     for (const [key, value] of tags) {
