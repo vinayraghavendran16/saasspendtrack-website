@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-labelledby="title description">
   <title id="title">SaaS Spend Track platform architecture</title>
-  <desc id="description">The marketing site links to the Cloudflare Pages workspace. The browser sends session-authenticated requests to Pages Functions, which check membership and role before accessing Cloudflare D1. The configured email provider delivers one-time email links. Private Cloudflare R2 stores uploaded contract originals for background processing. If server AI is enabled, consent-gated requests go to Anthropic. Server AI is currently off in production. An encrypted D1 export supported an isolated restore rehearsal.</desc>
+  <desc id="description">The marketing site links to the workspace app served by Cloudflare Workers. The browser sends session-authenticated API requests; backend checks scope access to Cloudflare D1. The configured email provider delivers one-time email links. Private Cloudflare R2 stores uploaded contract originals for background processing. If server AI is enabled, consent-gated requests go to Anthropic. Confirm current provider availability and processing terms. An encrypted D1 export supported an isolated restore rehearsal.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto-start-reverse">
       <path d="M0 0l10 5-10 5z" fill="#526b75"/>
@@ -36,13 +36,13 @@
   <text x="344" y="122" class="group">CLOUDFLARE APPLICATION BOUNDARY</text>
   <rect x="362" y="140" width="400" height="133" rx="10" class="tile" stroke="#b7d5cf"/>
   <text x="380" y="165" class="label">Workspace browser app</text>
-  <text x="380" y="188" class="detail">Cloudflare Pages · app.saasspendtrack.com</text>
+  <text x="380" y="188" class="detail">Cloudflare Workers · app.saasspendtrack.com</text>
   <text x="380" y="210" class="detail">Subscriptions, contracts, invoices and renewals</text>
   <text x="380" y="232" class="detail">Contract uploads and saved reviews</text>
   <text x="380" y="254" class="detail">Workspace JSON and invoice CSV exports</text>
 
   <rect x="362" y="333" width="400" height="106" rx="10" class="tile" stroke="#b7d5cf"/>
-  <text x="380" y="359" class="label">Pages Functions</text>
+  <text x="380" y="359" class="label">Authorized API</text>
   <text x="380" y="384" class="detail">Email link exchange and session validation</text>
   <text x="380" y="408" class="detail">Workspace membership, roles and API authorization</text>
 
@@ -63,7 +63,7 @@
   <rect x="26" y="319" width="231" height="126" rx="12" fill="#f1eef9" stroke="#c8bcdf"/>
   <text x="45" y="345" class="group">OPTIONAL AI PROCESSING</text>
   <text x="45" y="381" class="label">Anthropic API</text>
-  <text x="45" y="409" class="detail">Server AI off in production</text>
+  <text x="45" y="409" class="detail">When enabled and consented</text>
   <path d="M361 383h-100" class="link"/>
   <text x="271" y="370" class="line-label">AI request</text>
 

@@ -43,14 +43,14 @@
           <img src="/trust/architecture.svg" width="1120" height="630" alt="platform and data flows. A text description follows the diagram.">
         </div>
         <figcaption>
-          <p>The public website links into the workspace app. Cloudflare Pages serves the app, and Pages Functions enforce session, membership, and role checks before reading or writing workspace records in D1. Revision checks protect newer saves.</p>
+          <p>The public website links into the workspace app. Cloudflare Workers serve the app and handle API requests. Backend session, membership and role checks scope access to workspace records in D1. Revision checks protect newer saves.</p>
           <p>The configured email provider delivers one-time links. Supported contracts uploaded from Subscriptions are stored in private object storage and processed by background jobs. The recovery rehearsal used an encrypted D1 export and an isolated restore.</p>
           <a href="/trust/architecture.svg">Open full-size diagram</a>
         </figcaption>
       </figure>
     </section>
     <section id="data" aria-labelledby="data-title">
-      <div class="section-title"><h2 id="data-title">Data handling and hosting</h2><p>The browser runs the app. Cloudflare Pages Functions handle authorized API requests over HTTPS, and Cloudflare D1 persists cloud workspace records.</p></div>
+      <div class="section-title"><h2 id="data-title">Data handling and hosting</h2><p>The browser runs the app. Cloudflare Workers handle authorized API requests over HTTPS, and Cloudflare D1 persists cloud workspace records.</p></div>
       <div class="table-scroll" role="region" aria-label="Data inventory" tabindex="0">
         <table class="trust-table" aria-label="Data inventory">
           <thead><tr><th scope="col">Data</th><th scope="col">Storage and processing</th></tr></thead>
@@ -66,7 +66,7 @@
       </div>
       <div class="detail-block">
         <h3>Servers and data residency</h3>
-        <p>Cloudflare Pages and Pages Functions serve the app on Cloudflare’s network. The production D1 database shows Asia Pacific as its region. Cloudflare shows no jurisdiction restriction and read replication is disabled. Preview environments use separate database bindings for synthetic validation. Database location, request execution, and external provider processing are separate boundaries. Request written confirmation if you need a contractual residency commitment. <a href="https://developers.cloudflare.com/d1/configuration/data-location/">Cloudflare D1 location documentation</a></p>
+        <p>Cloudflare Workers serve the app on Cloudflare’s network. Request current confirmation of storage region, jurisdiction restrictions, replication and environment isolation before relying on specific residency or processing requirements. Database location, request execution, and external provider processing are separate boundaries. Request written confirmation if you need a contractual residency commitment. <a href="https://developers.cloudflare.com/d1/configuration/data-location/">Cloudflare D1 location documentation</a></p>
         <h3 id="data-retention">Data retention, export and deletion policy</h3>
         <p>We keep workspace records to provide the service and make saved records available for export. Ending a trial or choosing not to renew does not itself delete your workspace. If you choose not to renew, paid access continues through the end of your paid term.</p>
         <p>Sign in to export your saved workspace. A workspace owner can request verified deletion from <a href="mailto:support@saasspendtrack.com?subject=Workspace%20data%20erasure%20request">support@saasspendtrack.com</a>. Include your workspace name and write from your owner email. Download any records you want to keep before asking us to delete the workspace.</p>
@@ -75,7 +75,7 @@
       </div>
     </section>
     <section id="ai" aria-labelledby="ai-title">
-      <div class="section-title"><h2 id="ai-title">AI processing</h2><p>Ask Track can answer supported questions locally from workspace data. Server-side AI is disabled in production. Contract uploads through Subscriptions use background extraction and OCR. Raw PDF attachments to the AI extraction endpoint are unsupported.</p></div>
+      <div class="section-title"><h2 id="ai-title">AI processing</h2><p>Ask Track can answer supported questions locally from workspace data. AI-assisted processing depends on the workflow, workspace settings and current provider configuration. Contract uploads through Subscriptions use background extraction and OCR. Raw PDF attachments to the AI extraction endpoint are unsupported.</p></div>
       <div class="detail-block">
         <h3>Consent, policy lock and audits</h3>
         <p>Server AI requires an authenticated, entitled workspace user, current workspace-level consent and a configured provider. Only the workspace owner can enable or lock AI. Owners and admins can revoke consent. A locked workspace or platform-wide disable setting blocks provider calls.</p>
@@ -88,7 +88,7 @@
       <div class="section-title"><h2 id="controls-title">Security controls</h2><p>Controls and evidence for the live workspace.</p></div>
       <div class="detail-block">
         <h3>Identity and session controls</h3>
-        <p>Production sign-in uses a single-use email link. The session cookie is Secure, HttpOnly and SameSite=Lax. Signing out invalidates the server session. Backend checks require active membership and apply trial and entitlement rules to protected actions. Workspace writes are scoped to the account and checked against the latest revision.</p>
+        <p>Production sign-in offers Google, Microsoft and a single-use email link; first-time connected accounts may require email verification. The session cookie is Secure, HttpOnly and SameSite=Lax. Signing out invalidates the server session. Backend checks require active membership and apply trial and entitlement rules to protected actions. Workspace writes are scoped to the account and checked against the latest revision.</p>
       </div>      <div class="table-scroll" role="region" aria-label="Access levels" tabindex="0">
         <table class="trust-table" aria-label="Access levels">
           <thead><tr><th scope="col">Access level</th><th scope="col">Permissions and boundaries</th></tr></thead>
@@ -105,7 +105,7 @@
         <p>Release verification covers workspace isolation, sign-out and replay, stale writes, and recovery. Send suspected incidents or vulnerabilities to the <a href="#contact">security contact</a>. For procurement, request the latest assessment scope, incident response process, recovery evidence, and any contractual commitments.</p>
       </div>
       <div class="cards">
-        <article><h3>Identity and access</h3><p>Users sign in with a single-use email link. Workspace membership and roles scope access to shared records. Platform administration has a separate access check.</p><details><summary>Verification evidence</summary><p>Production signup and private founder access passed. Isolated preview checks covered rejection of a consumed link and invalidation of an old session after sign-out.</p></details></article>
+        <article><h3>Identity and access</h3><p>Users can sign in with Google, Microsoft or a single-use email link. Workspace membership and roles scope access to shared records. Platform administration has a separate access check.</p><details><summary>Verification evidence</summary><p>Production signup and private founder access passed. Isolated preview checks covered rejection of a consumed link and invalidation of an old session after sign-out.</p></details></article>
         <article><h3>Workspace isolation</h3><p>Backend authorization scopes reads and writes to the signed-in workspace. Revision checks protect newer records from stale saves.</p><details><summary>Verification evidence</summary><p>In the isolated preview, two synthetic accounts saw separate records. Writing from one workspace preserved the other workspace’s record and revision.</p></details></article>
         <article><h3>Backup and recovery</h3><p>The release included an encrypted export and a restore rehearsal in an isolated database.</p><details><summary>Verification evidence</summary><p>The rehearsal checked record preservation, database integrity, and foreign keys. The rollback build advanced the workspace revision on a successful save.</p></details></article>
         <article><h3>Contract processing</h3><p>Contract uploads through Subscriptions use background processing and private storage.</p><details><summary>Verification evidence</summary><p>A synthetic production upload completed in the background. After signing in again, the saved review reopened with the original PDF and page evidence.</p></details></article>
@@ -134,7 +134,7 @@
           <tr><th scope="row">Cloudflare</th><td>Hosting, app request processing, D1 workspace storage, and private R2 storage for contract originals. Receives app traffic, workspace records and operational data according to the workflow.</td></tr>
           <tr><th scope="row">Zoho ZeptoMail</th><td>Configured production provider for transactional email, including sign-in links, invitations, and enabled lifecycle messages. Receives recipient address and message content, including the link when applicable.</td></tr>
           <tr><th scope="row">Resend</th><td>Supported alternate for transactional email. Production uses ZeptoMail. Resend is used only if explicitly selected. Receives the same types of email delivery data when selected. The app does not automatically send a failed message to both providers.</td></tr>
-          <tr><th scope="row">Anthropic</th><td>Optional AI provider. Server-side AI is currently disabled in production.</td></tr>
+          <tr><th scope="row">Anthropic</th><td>Optional AI provider when enabled for a supported workflow. Ask us to confirm current provider availability and processing terms.</td></tr>
           <tr><th scope="row">Frankfurter</th><td>Where currency-code lookups are requested, the browser sends currency codes without workspace amounts or vendor records. Saved workspace totals use the workspace currency.</td></tr>
           <tr><th scope="row">Apollo</th><td>Manages business outreach and sends commercial emails. See the <a href="/privacy#email">marketing email notice</a> for contact data sources and opt-out options.</td></tr>
           <tr><th scope="row">Calendly</th><td>Provides optional demo and renewal-review scheduling. Receives the contact and appointment details you submit through the calendar. See the <a href="/privacy#bookings">booking privacy notice</a>.</td></tr>
