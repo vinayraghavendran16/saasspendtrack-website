@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-28",
+  "currency": "USD",
+  "termMonths": 12,
+  "tax": "plus_applicable_taxes",
+  "founding": {
+    "plan": "growth",
+    "bands": [{"through": 25, "baseCents": 34900}, {"through": 100, "baseCents": 149900}],
+    "secondYearCents": 249900,
+    "laterRenewalPlan": "growth"
+  },
+  "plans": {
+    "free": {"label":"Free","annualCents":0,"route":"free","contracts":10,"users":2,"entities":1,"storageGB":1,"pdfPer24h":10,"connections":0,"historyMonths":0,"savedScenarios":0,"approvalRules":0,"approvalSteps":0,"scheduledReports":0,"api":"none","apiPerDay":0},
+    "growth": {"label":"Growth","annualCents":349900,"route":"checkout","contracts":250,"users":null,"entities":1,"storageGB":10,"pdfPer24h":50,"connections":5,"historyMonths":12,"savedScenarios":0,"comparison":true,"approvalRules":0,"approvalSteps":1,"scheduledReports":0,"api":"none","apiPerDay":0},
+    "business": {"label":"Business","annualCents":749900,"route":"demo","contracts":1000,"users":null,"entities":5,"storageGB":50,"pdfPer24h":200,"connections":15,"historyMonths":24,"savedScenarios":10,"approvalRules":10,"approvalSteps":2,"scheduledReports":10,"api":"read","apiPerDay":10000},
+    "businessPlus": {"label":"Business Plus","annualCents":1499900,"route":"sales","contracts":3000,"users":null,"entities":20,"storageGB":200,"pdfPer24h":500,"connections":40,"historyMonths":36,"savedScenarios":50,"approvalRules":50,"approvalSteps":5,"scheduledReports":50,"api":"read_write","apiPerDay":50000}
+  },
+  "private": {"annualFromCents":2500000,"setupFromCents":500000,"capacityPlan":"businessPlus","productionEnvironments":1,"testEnvironments":1,"route":"qualification"},
+  "extras": {
+    "contracts":{"quantity":100,"annualCents":50000},
+    "storageGB":{"quantity":50,"annualCents":30000},
+    "connections":{"quantity":5,"annualCents":75000},
+    "implementationPerHourCents":15000,
+    "customIntegrationFromCents":300000,
+    "historicalMigrationFromCents":150000,
+    "trainingCents":100000
+  }
+}

@@ -35,8 +35,8 @@ The production app uses one-time email links. Self-serve checkout and server-sid
 
 - [Current pricing and plan limits](https://saasspendtrack.com/pricing/) lists current prices, contract and workspace limits, and Founding offer details.
 - Start with seven days of Growth, then continue on Free with up to 10 editable active contracts and unlimited users. No credit card required.
-- Founding is USD 2,499 for one year or USD 3,499 for two years. Growth is USD 3,499 for one year or USD 4,999 for two years. Both include 250 active contracts and unlimited users.
-- Additional capacity costs USD 100 per 50 active contracts and is quoted and invoiced separately. Procurement as a Service costs 5% of savings per contract. Contact us for Enterprise.
+- Free includes 10 active contracts and two users. Growth costs $3,499 per year, Business $7,499 and Business Plus $14,999. Private deployments start at $25,000 per year plus setup from $5,000. Founding 100 includes 12 months of Growth cloud access. The first 25 qualifying companies pay $349 each. The remaining 75 pay $1,499 each. Both groups can renew for $2,499 in year two. From year three, the standard Growth price in effect at renewal applies.
+- Paid cloud accounts can add 100 active contracts for $500 per year per block.
 
 ## Key links
 
