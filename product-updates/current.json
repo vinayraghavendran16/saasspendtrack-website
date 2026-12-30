@@ -1,7 +1,14 @@
 {
-  "verifiedAppCommit": "e4afac604a8f50bc85e7bd9f5bbb6cf75ef2de4f",
-  "verifiedOn": "2026-12-14",
+  "verifiedAppCommit": "dc13de0fb7e030a48fedc016ddb498b103b04388",
+  "verifiedOn": "2026-12-30",
   "releases": [
+    {
+      "title": "Explore the interactive Acme demo on the app",
+      "items": [
+        "Open the public Acme sample workspace without signing in and explore the Dashboard and Renewal Center.",
+        "The demo now lives at app.saasspendtrack.com/demo/. Changes are not saved and reset when you reload."
+      ]
+    },
     {
       "title": "Use separate entry points to sign in or get started free",
       "items": [
@@ -87,5 +94,5 @@
       "status": "Exploring"
     }
   ],
-  "verifiedAppDeployment": "dc5dff7e-f42d-46b9-8ae8-07a6397dbc35"
+  "verifiedAppDeployment": "9b88265c-2d5f-4fef-b485-a735862d573f"
 }
