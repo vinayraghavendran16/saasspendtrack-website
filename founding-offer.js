@@ -1,4 +1,3 @@
-const FOUNDING_CUSTOMER_CAP = 25;
 for (const label of document.querySelectorAll('[data-founding-availability]')) {
-  label.textContent = 'Founding is limited to the first ' + FOUNDING_CUSTOMER_CAP + ' customers. Sign in to check availability.';
+  label.textContent = "Enquire about Founding 100 eligibility and availability. Growth is $3,499 USD per year. Free includes 10 active contracts and two users; paid plans include unlimited users.";
 }
